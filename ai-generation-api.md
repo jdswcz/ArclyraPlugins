@@ -94,9 +94,11 @@ constructor for cumulative thinking snapshots. Pass a null draft while only reas
 is available. Null trace means no update; an empty trace clears the preview. Existing
 two/three-argument constructors remain available. `PluginAiThinkingTrace` bounds
 provider-supplied reasoning to 131,072 characters with a truncation notice while
-allowing generation to continue. Never merge reasoning into the generated chapter
-or conversation turns. The host provides a separate collapsible panel and Stop
-action for direct generation; honor the supplied cancellation token.
+allowing generation to continue. From host 96, the **Thinking** surface also displays
+author-facing preparation or editing notes when the provider supplies them. Merge only
+the final prose into the generated chapter or conversation turns. The host provides
+a collapsible panel and a Stop action for direct generation. Honor the supplied
+cancellation token.
 
 ## Transient generation actions (SDK 1.11 / host 49)
 

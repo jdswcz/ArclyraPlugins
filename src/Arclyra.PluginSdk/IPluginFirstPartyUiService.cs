@@ -35,4 +35,25 @@ public interface IPluginFirstPartyUiService
     /// <summary>Registers the local read-only Kitty backend. Revoked on component unload.</summary>
     void RegisterAssistantChat(IPluginAssistantChatService service)
         => throw new NotSupportedException("Kitty chat requires Arclyra 140 or newer.");
+
+    /// <summary>Older hosts keep the ordinary new-story wizard.</summary>
+    bool SupportsStoryCreation => false;
+
+    /// <summary>Registers read-only story-detail generation for the host-owned new-story approval surface.</summary>
+    void RegisterStoryCreator(IPluginStoryCreationService service)
+        => throw new NotSupportedException("AI story creation requires Arclyra 159 or newer.");
+
+    /// <summary>Older hosts keep the manual prompt-detail creation form.</summary>
+    bool SupportsPromptDetailDrafts => false;
+
+    /// <summary>Registers local drafting for the host-owned Create prompt detail form.</summary>
+    void RegisterPromptDetailDrafter(IPluginPromptDetailDraftService service)
+        => throw new NotSupportedException("Prompt-detail drafts require Arclyra 178 or newer.");
+
+    /// <summary>Older hosts keep the manual chapter outline workflows.</summary>
+    bool SupportsChapterOutlineGeneration => false;
+
+    /// <summary>Registers local planning for the host-owned Chapter Outline Generator.</summary>
+    void RegisterChapterOutlineGenerator(IPluginChapterOutlineService service)
+        => throw new NotSupportedException("Chapter outline generation requires Arclyra 167 or newer.");
 }

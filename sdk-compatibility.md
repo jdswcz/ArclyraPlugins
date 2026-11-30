@@ -1,8 +1,8 @@
 # SDK compatibility and migration
 
-Checked against read-only `jdswcz/ArclyraWritingStudio` dev commit `520e219a77c708a362142c323a42a3c57e3bfe1b` (November 8, 2026): **SDK 1.39.0**, host behavior through **150**. Host milestones and SDK package versions are independent. Choose `minHostVersion` based on the newest SDK feature needed; use `150.0` for the complete checked behavioral baseline.
+**SDK 1.44.0** ships with Arclyra Writing Studio build **180** (December 1, 2026). Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master at `ceebab2`](https://github.com/jdswcz/ArclyraWritingStudio/commit/ceebab2297eff5f161327a8fc2da9edffad10cd9)
 
-The standalone SDK C# sources, packaging targets and project metadata match upstream; the package README is adapted for this repository. Template and SamplePlugin source now reference SDK 1.39.0; the minimal template retains host 78, while SamplePlugin requires host 150 for registered Kitty help. The SDK recipes reference the local project and cover the newer API contracts. Historical signed/unsigned archives in `SamplePlugins/packaged/` remain untouched. Neither NuGet publication nor any change to ArclyraWritingStudio is implied.
+The SDK C# sources, project metadata and packaging targets match the source commit. The NuGet README and sample projects use this repository's standalone layout. The template retains host **78.0** and SamplePlugin retains host **150.0** for its static Kitty help topic. The opt-in Kitty tutorial recipe requires host **166.0**.
 
 ## Additive milestones
 
@@ -47,10 +47,15 @@ The standalone SDK C# sources, packaging targets and project metadata match upst
 | 1.37 | 136 | `PluginArclyraAiSetupStage.RefusalRepair` and first-launch preparation of runtime/refusal repair, including GPU with CPU fallback when supported. |
 | 1.38 | 140 | Verified-first-party local Kitty assistant backend: `IPluginAssistantChatService`, bounded sources/history, streaming status and revocable registration. |
 | 1.39 | 150 | Ordinary plugins register up to 24 public, static `PluginKittyHelpTopic` records via optional `IPluginContext.KittyHelp`, without exposing chat or user data. |
+| 1.40 | 159 | Trusted `IPluginStoryCreationService` for temporary story proposals. |
+| 1.41 | 162 | `PluginStoryCreationResult.Warnings` for recoverable omissions and compatibility notices. |
+| 1.42 | 166 | Optional `IPluginContext.KittyTutorials` for static WPF tours from ordinary plugins. |
+| 1.43 | 167 | Trusted `IPluginChapterOutlineService` for reviewed Markdown plans and alternative directions. |
+| 1.44 | 178 | Trusted `IPluginPromptDetailDraftService` for a single author-reviewed prompt detail proposal. |
 
 SDK 1.6 also adds built-in [chapter editor actions](editor-actions.md). Reusable [prompt-entry versions](prompt-entry-versions.md) and their assignments are part of the current baseline; older default interface implementations throw `NotSupportedException`. Host 58 groups prompt-detail registrations into **AI tools** and supplies an owned-toolbar return action without changing SDK signatures.
 
-The current SDK assembly identity is `1.2.0.0`, while its package version is `1.39.0` and its file version is `1.39.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
+The current SDK assembly identity is `1.2.0.0`, while its package version is `1.44.0` and its file version is `1.44.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
 
 ## Migration choices
 
@@ -65,7 +70,9 @@ The current SDK assembly identity is `1.2.0.0`, while its package version is `1.
 - **Typed summary progress:** host 86 and SDK 1.32 add cumulative provisional preview status, not a trustworthy completed summary. A successful final response remains authoritative.
 - **Source-bound generation:** host 92 + SDK 1.33 supply a cheap invalidation predicate and token; interrupted previews must remain unapproved and uncommitted. Host 93 requires an explicit keep/restart decision.
 - **Local prompt review:** SDK 1.34 / host 102 enables the trusted-only `IPluginPromptReviewService`, with strictly scoped editable targets and host-owned approval. Host 104 can report fully validated cumulative results through a dual-interface progress object. Ordinary plugins cannot register it.
-- **Kitty help:** ordinary plugins can supply only static public help topics (SDK 1.39 / host 150). Register on initialization and let the host revoke topics on unload. Never include manuscript text, secrets, or dynamic user context in public topics; no additional manifest capability is required.
+- **Kitty help:** ordinary plugins can register static public help topics (SDK 1.39 / host 150). Register on initialization and let the host revoke topics on unload. Never include manuscript text, secrets, or dynamic user context in public topics; no additional manifest capability is required.
+- **Kitty tutorials:** require SDK 1.42 and host 166. Register static guidance during initialization and attach on the WPF view thread once the view loads. Dispose the session when the view unloads. See [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166).
+- **Trusted AI proposals:** use the host minima above for story creation, warnings, chapter outlines and prompt-detail drafting. Older installed SDKs lack the new contracts. The verified component also checks the feature flag before registering. See [first-party proposal services](trusted-components.md#first-party-ai-proposal-services).
 - **Trusted Kitty chat and onboarding:** host 134–140 enables setup and local assistant registration only on the existing verified Arclyra AI first-party path; an ordinary plugin signature or manifest cannot opt in. Review [trusted components](trusted-components.md) and [host services](host-services-api.md).
 - **Distribution:** ordinary developer signing does not grant Trusted Component authority. Ordinary plugins must use their own IDs and omit reserved trusted profiles and first-party placement.
 

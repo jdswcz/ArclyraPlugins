@@ -34,6 +34,9 @@ public interface IPluginContext
     /// <summary>Optional registry for public, static plugin help. Register topics during initialization.</summary>
     IPluginKittyHelpRegistry? KittyHelp => null;
 
+    /// <summary>Optional plugin tutorials, introduced in host build 166.</summary>
+    IPluginKittyTutorialRegistry? KittyTutorials => null;
+
     /// <summary>
     /// Gets the current Arclyra application version.
     /// </summary>

@@ -1,8 +1,8 @@
 # Arclyra Plugin Developer Guide
 
-This developer guide documents Arclyra SDK **1.39.0** and host behavior through **150**, compared with read-only `jdswcz/ArclyraWritingStudio` **dev** commit `520e219a77c708a362142c323a42a3c57e3bfe1b` (November 8, 2026). [Compatibility and migration](sdk-compatibility.md) lists feature-specific host minima. The source synchronization does not itself publish a NuGet package or host release.
+This guide documents SDK **1.44.0** as shipped with Arclyra Writing Studio build **180** on December 1, 2026. See [Compatibility and migration](sdk-compatibility.md) for the minimum host build for each API. [ArclyraWritingStudio master at `ceebab2`](https://github.com/jdswcz/ArclyraWritingStudio/commit/ceebab2297eff5f161327a8fc2da9edffad10cd9)
 
-`src/Arclyra.PluginSdk` contains the matching C# contracts and packaging helpers (except for a repository-specific package README). This update covers summary previews (1.32), source-bound generation (1.33), trusted-only prompt review (1.34), working-draft identity (1.35), first-launch AI setup (1.36/1.37), trusted local Kitty chat (1.38), and public plugin help topics for Kitty (1.39). The template and sample source projects now reference SDK 1.39.0, and the compilable SDK recipes document newer contracts. Historical signed/unsigned archives in `SamplePlugins/packaged/` remain untouched.
+`src/Arclyra.PluginSdk` contains the SDK source and packaging helpers. [Sample projects and SDK recipes](SamplePlugins/README.md) show how to build against this version, including when you need to pack it locally.
 
 Arclyra plugins extend Arclyra Writing Studio with optional commands, menu items, settings pages, workspace panels, story UI integrations, Smart Builder tools, AI-provider configuration helpers, and host-mediated data workflows. Plugins are distributed as `.arcplugin` packages, installed into the user's writable app-data area, discovered at runtime, and initialized through `Arclyra.PluginSdk`.
 
@@ -12,7 +12,7 @@ This repository contains SDK documentation and introductory samples for plugin d
 
 1. **Install the .NET 8 SDK.** Use a Windows development environment when the plugin contributes WPF UI.
 2. **Create a .NET 8 class library.** Use `net8.0-windows` and enable WPF when the plugin contributes settings pages, panels, custom editors, or other WPF UI.
-3. **Install `Arclyra.PluginSdk` from NuGet.** Add the SDK package from [NuGet](https://www.nuget.org/packages/Arclyra.PluginSdk/) using either the .NET CLI or Package Manager Console:
+3. **Install `Arclyra.PluginSdk` from NuGet.** Add the SDK package from [NuGet](https://www.nuget.org/packages/Arclyra.PluginSdk/) using either the .NET CLI or Package Manager Console. To build against SDK 1.44.0 before it is on your feed, use the [local build and pack commands](#validation-command).
 
    ```bash
    dotnet add package Arclyra.PluginSdk
@@ -43,7 +43,7 @@ Minimal project file for a WPF-capable plugin targeting this reference baseline 
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Arclyra.PluginSdk" Version="1.39.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Arclyra.PluginSdk" Version="1.44.0" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
 ```
@@ -96,19 +96,11 @@ Minimal manifest:
   "version": "1.0.0",
   "entryAssembly": "Example.WordTools.dll",
   "entryType": "Example.WordTools.WordToolsPlugin",
-  "minHostVersion": "1.0.0",
+  "minHostVersion": "78.0",
   "description": "Adds example word-count utilities to Arclyra.",
   "author": "Example Studio",
   "website": "https://example.com/arclyra-wordtools",
-  "capabilities": [
-    "ui.workspacePanel"
-  ],
-  "capabilityExplanations": {
-    "ui.workspacePanel": "Adds an optional word-count panel inside the Arclyra workspace."
-  },
-  "assemblyReferenceExplanations": {
-    "System.Net.Http": "Used only when the user runs the optional online lookup command."
-  }
+  "capabilities": []
 }
 ```
 
@@ -141,6 +133,8 @@ Read these pages for the API details that were split out of this root guide:
 - [Active browser automation](ui-extension-api.md#active-browser-automation-sdk-131--host-77)
 - [UI extension API](ui-extension-api.md)
 - [Host services API](host-services-api.md)
+- [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166)
+- [First-party AI proposal services](trusted-components.md#first-party-ai-proposal-services)
 - [Events API](events.md)
 - [Lifecycle events](lifecycle-events.md)
 - [Packaging](packaging.md)
@@ -161,6 +155,12 @@ Read these pages for the API details that were split out of this root guide:
 **SDK 1.38 / host 140** adds a verified-first-party local Kitty chat backend (`IPluginAssistantChatService`, request/source/turn/progress/result DTOs, `SupportsAssistantChat` and `RegisterAssistantChat`). It is read-only, source-bound and cancellable; it grants no chat/automation privileges to ordinary plugins. See [assistant chat](host-services-api.md#kitty-chat-sdk-138--host-140).
 
 **SDK 1.39 / host 150** lets **ordinary plugins** register public static help topics for Arclyra Kitty using `IPluginContext.KittyHelp` and `PluginKittyHelpTopic`, with no extra capability. It does **not** expose Kitty conversations or story data to those plugins. See [Kitty help API](host-services-api.md#plugin-help-for-kitty-sdk-139--host-150).
+
+**SDK 1.40 / host 159** adds [AI story creation](ui-extension-api.md#ai-story-creation-sdk-140--host-159) for verified Arclyra AI. **SDK 1.41 / host 162** adds recoverable warnings to the proposal result.
+
+**SDK 1.42 / host 166** lets ordinary plugins register [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166) with static guidance and disposable WPF view sessions.
+
+**SDK 1.43 / host 167** adds [chapter outline generation](ui-extension-api.md#chapter-outline-generation-sdk-143--host-167). **SDK 1.44 / host 178** adds [prompt-detail drafting](ui-extension-api.md#create-prompt-detail-sdk-144--host-178). Both registrations require verified Arclyra AI, and the host owns review and saving.
 
 The SDK package version differs from host version. The assembly identity remains `1.2.0.0`. On older hosts, optional services or callbacks may be missing; use minimum-host checks as well as feature checks.
 
@@ -302,4 +302,4 @@ If the matching version is not available from NuGet, add the local output as a p
 dotnet nuget add source "C:\path\to\ArclyraPlugins\artifacts\nuget" --name ArclyraLocal
 ```
 
-Reference SDK `1.39.0` when the matching package is published, or build against this local project. Set `minHostVersion` to the highest API requirement: `86.0` for typed summary previews, `92.0` for source-bound generation, `102.0` for trusted prompt review, `104.0` for cumulative review results, `115.0` for `CurrentDraftId`, `134.0`/`136.0` for trusted Arclyra AI onboarding, `140.0` for trusted Kitty chat, and `150.0` for ordinary plugin help topics. Do not bundle `Arclyra.PluginSdk.dll` in the final `.arcplugin`. Local pack is not NuGet publication.
+Reference SDK `1.44.0` from your configured feed or build against the local SDK project. Set `minHostVersion` to the newest feature your plugin calls, using the [compatibility table](sdk-compatibility.md). Do not bundle `Arclyra.PluginSdk.dll` in the final `.arcplugin`. Local pack is not NuGet publication.

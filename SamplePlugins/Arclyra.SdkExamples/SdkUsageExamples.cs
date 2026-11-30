@@ -1,4 +1,5 @@
 using Arclyra.PluginSdk;
+using System.Windows;
 
 namespace Arclyra.SdkExamples;
 
@@ -39,6 +40,24 @@ public static class SdkUsageExamples
             "Using the example workflow",
             "sample example plugin workflow help",
             "Open Plugins, choose the installed example plugin, and follow its settings page."));
+    }
+
+    private const string TutorialId = "scene-index";
+
+    // SDK 1.42 / host 166. Register during InitializeAsync.
+    public static void RegisterKittyTutorial(IPluginContext context)
+    {
+        context.KittyTutorials?.Register(new PluginKittyTutorial(
+            TutorialId, "Scene index", [
+                new("choose", "setup", "ChapterSelector", "Choose the chapters to index."),
+                new("inspect", "review", "IndexPreview", "Review the proposed index before saving.")
+            ]));
+    }
+
+    // Call on the view's UI thread after initialization. The caller owns the session.
+    public static IPluginKittyTutorialSession? AttachKittyTutorial(IPluginContext context, FrameworkElement view)
+    {
+        return context.KittyTutorials?.Attach(TutorialId, view);
     }
 
     // story.read; SDK 1.30 / host 72. Reading never triggers generation.

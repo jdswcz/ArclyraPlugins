@@ -37,3 +37,16 @@ The host accepts `IPluginArclyraAiOnboarding` **only** from an already loaded, s
 The same first-party verification gate controls `IPluginFirstPartyUiService.SupportsAssistantChat` and `RegisterAssistantChat(IPluginAssistantChatService)`. Older hosts return `false` or throw `NotSupportedException`. The single local chat backend receives only bounded host-approved evidence and is canceled/revoked when the verified component unloads. The API is read-only and grants no plugin-wide story, file or UI-write permissions.
 
 Public plugin help registration via `IPluginContext.KittyHelp` (SDK 1.39 / host 150) is a **separate ordinary-plugin API**. It grants no trusted component identity or access to chat contents. See [host services](host-services-api.md#plugin-help-for-kitty-sdk-139--host-150).
+
+## First-party AI proposal services
+
+The verified Arclyra AI component can register one implementation of each service after checking the matching support property on `IPluginFirstPartyUiService`. Ordinary plugin manifests and developer signatures confer no access to these registrations. The host owns cancellation, review and any author-approved application.
+
+| Feature | SDK | Minimum host | Support property and registration |
+| --- | --- | --- | --- |
+| [Story creation](ui-extension-api.md#ai-story-creation-sdk-140--host-159) | 1.40 | 159 | `SupportsStoryCreation` and `RegisterStoryCreator` |
+| [Story creation warnings](ui-extension-api.md#story-creation-warnings-sdk-141--host-162) | 1.41 | 162 | `PluginStoryCreationResult.Warnings` on the existing story-creation service |
+| [Chapter outline generation](ui-extension-api.md#chapter-outline-generation-sdk-143--host-167) | 1.43 | 167 | `SupportsChapterOutlineGeneration` and `RegisterChapterOutlineGenerator` |
+| [Prompt-detail drafting](ui-extension-api.md#create-prompt-detail-sdk-144--host-178) | 1.44 | 178 | `SupportsPromptDetailDrafts` and `RegisterPromptDetailDrafter` |
+
+The default support properties return `false` and the default registration methods throw `NotSupportedException`. Set `minHostVersion` to the required host because an older installed SDK may lack the type definitions. [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166) are also available to ordinary plugins through their separate registry.

@@ -11,9 +11,10 @@
 | `PluginDataDirectory` | None | Host-resolved writable directory dedicated to the current plugin. Use it for technical caches, downloaded components and non-sensitive plugin settings. Do not persist plaintext workspace/user content here. |
 | `ProtectedStorageService` | None | Host-owned, plugin-isolated and workspace-scoped encrypted blob storage for prompts, generated text, feedback, memories, learned corrections and other user-content-derived data. Available in host 47+ / SDK 1.10. |
 | `Logger` | None | Writes plugin diagnostics through Arclyra. |
+| `KittyTutorials` | None | Optional registry for static plugin tours and disposable WPF view sessions (SDK 1.42 / host 166). |
 | `KittyHelp` | None | Optional registry for public static help topics used by Arclyra Kitty (SDK 1.39 / host 150). |
 | `CommandRegistry` | None | Registers executable commands that menu items and UI contributions can invoke. |
-| `FirstPartyUiService` | Dedicated trusted signature + allowlisted identity only | Optional AI-only panel/settings registration and open/focus; null for ordinary plugins and older hosts. No unrestricted host access. |
+| `FirstPartyUiService` | Dedicated trusted signature + allowlisted identity only | Optional registrations for verified Arclyra AI, including hosted UI and [AI proposal services](trusted-components.md#first-party-ai-proposal-services). Ordinary plugins receive null. |
 | `UiRegistry` | UI-specific capabilities | Registers menus, panels, settings pages, editors, story UI contributions, wizard steps, entry-management panels, and AI paste actions. |
 | `DialogService` | `ui.dialogs` | Shows host-owned informational, confirmation, text-input, full-text review and structured task-setup dialogs. |
 | `EventBus` | `events.subscribe` plus event-domain capabilities | Subscribes to stable host events. See [Events API](events.md). |
@@ -193,3 +194,43 @@ Use the **exact current UI labels**, concise prerequisites and steps, and releva
 
 This registry requires SDK **1.39.0**, host **150.0**, and **no new manifest capability**. Set `minHostVersion` to `150.0` for a package actively using it, and check for `null` because older or unsupported hosts may not provide the registry. The registry does not expose Kitty's conversations, story context, inference runtime, tool calls, or navigation permissions.
 
+## Kitty tutorials (SDK 1.42 / host 166)
+
+`IPluginContext.KittyTutorials` is optional, so check for null before using it. Register
+plain-text tutorials in `InitializeAsync`. The registry requires no additional
+manifest capability and grants no story access, chat access or control of host actions.
+SDK package 1.42 preserves assembly identity 1.2.0.0. Packages calling this new API
+must set `minHostVersion` to `166.0` so an older SDK assembly is never asked to load
+new tutorial types. The default interface member preserves existing context
+implementations when used with the updated SDK.
+
+```csharp
+context.KittyTutorials?.Register(new("setup", "Scene Index setup", [
+    new("choose", "setup", "ChapterSelector", "Choose the chapters to index."),
+    new("inspect", "review", "IndexPreview", "Review the proposed index before saving.")
+]));
+```
+
+On the view's UI thread, after initialization, call
+`var tour = context.KittyTutorials?.Attach("setup", view);` in `Loaded` and
+`tour?.SetState("setup")`. Switch to `review` when that view enters review.
+Dispose the session in `Unloaded`/close and attach a fresh session if reopened.
+Target names resolve in the supplied root's WPF namescope; use visible named
+controls in that namescope rather than names inside a DataTemplate. A missing or
+hidden target pauses presentation until it is visible. Only visible, loaded roots
+in the active main window present tutorials. Dialog windows are not tour hosts.
+
+Kitty's Next/Back navigate explanations within the current state. They never click
+application buttons, start inference, or apply generated data. The host tracks progress and skips separately for each plugin tutorial and state.
+Kitty's enable, temporary-hide and busy/navigation suppression still apply. The
+host removes all registrations and releases session roots on unload, disable,
+failed initialization and reload. Dispose sessions promptly to release closed views.
+
+The host allows 12 unique tutorials per plugin, 1–32 steps per tutorial and 24 active sessions.
+Tutorial/step/state IDs use lowercase ASCII slug syntax (up to 64 characters), titles
+up to 120 characters, target names up to 120, and messages up to 2,000. Duplicate or
+invalid registrations fail initialization. Definitions are copied on registration;
+register before initialization finishes and attach afterwards. Use static public
+instructions without manuscript content or secrets.
+
+See the [compilable WPF example](SamplePlugins/Arclyra.SdkExamples/README.md#kitty-tutorials-sdk-142--host-166).

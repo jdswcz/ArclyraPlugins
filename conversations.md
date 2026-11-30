@@ -67,8 +67,8 @@ In host 40+, choose **Start new AI conversation…** only from Smart Builder’s
 conversation scopes for the current story across provider profiles and models.
 Chapters/drafts, other stories and provider settings are unchanged. The next request starts with the current Story Guide and chapter prompt.
 
-The reset clears `Story.AiConversationState` in the active data file (default:
-`%APPDATA%\strapp\stdata.json`) and uses normal autosave/encryption. It also
+The reset clears `Story.AiConversationState` in the active story data file chosen by the user
+and follows the normal autosave and encryption settings. It also
 invalidates pending/active transactions so old responses cannot restore cleared
 history, and gives new requests a fresh gate. Existing data-file backups/snapshots
 and browser conversation links are not erased.

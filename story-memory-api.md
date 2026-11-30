@@ -53,8 +53,10 @@ it. DTOs contain no model objects, collection references, workspace secrets or f
 paths. Plugin capability checks complement the existing package/signature checks;
 capabilities are not an OS sandbox.
 
-Automatic background generation, cross-request incremental reconstruction,
-provider-specific migrations and plugin summary mutation are deferred.
+Plugin requests remain on demand. The verified Arclyra AI component can also
+prepare previous-chapter continuity when the author invokes chapter generation on
+host 115 and later. This host-managed workflow uses saved revisions and does not
+add a capability or mutation API for plugins.
 
 ## Live progress when refreshing memory (SDK 1.32 / host 86)
 

@@ -249,7 +249,7 @@ Custom editor lifecycle notifications are documented in the [Events API](events.
 ## Ordinary provider toolbar replacement (SDK 1.13 / host 51)
 
 Register `PluginAiGenerationToolbarRegistration` with a stable toolbar id, owned
-`PluginConfigurationId`, display name and at most eight ordered
+`PluginConfigurationId`, display name and at most twelve ordered (host 76 and later, eight on earlier hosts)
 `PluginAiGenerationToolbarAction` items. Each action has a unique id, label,
 optional tooltip and `PluginAiGenerationPasteActionHandler`. Its invocation receives
 the selected provider and current prepared guide/command plus a lifetime token.
@@ -589,3 +589,67 @@ preparation are blocked for that browser until release. `CurrentDisplayName` is 
 optional dispatcher-evaluated caption; existing actions/constructors and assembly
 identity `1.2.0.0` are unchanged. Passive streaming remains a separate API and cannot
 open an active automation lease.
+
+## AI story creation (SDK 1.40 / host 159)
+
+The verified Arclyra AI component checks `SupportsStoryCreation` before calling
+`RegisterStoryCreator(IPluginStoryCreationService)`. Set `minHostVersion` to
+`159.0` for this contract. `IsReady` reports whether the model and runtime are
+prepared. The host wizard collects one brief and uses the component's configured
+generation language. The request contract also accepts an optional `LanguageName`.
+
+`GenerateAsync` receives the complete brief, one `PluginStoryCreationCategory` and
+the current included proposals as detached context. Foundation returns one Title
+and one Premise. Other categories return up to six details for Characters,
+WritingGuidelines, WorldDetails or Items. Character proposals include age, and
+locations use `PluginStoryCreationDetail.IsLocation`. A Title's `Text` contains
+the book title. `PluginStoryCreationLimits` defines the limits for the brief,
+proposal names and text, category size and revision instructions.
+
+For a single alternative, the host supplies `Target` and `RevisionInstruction`.
+Return the same target ID and kind. Proposal IDs are temporary. Authors can
+review, edit, add or remove proposed details before the host persists the selected
+data through **Create story**. Completed categories remain available after an
+interrupted request in the same setup session. The host rejects malformed or stale
+results and cancels work on Stop, unload, workspace change or component replacement.
+
+### Story creation warnings (SDK 1.41 / host 162)
+
+`PluginStoryCreationResult.Warnings` is an init-only list that defaults to empty.
+The service can report recoverable omissions or compatibility notices as final
+data, separate from transient progress. A rejected alternative keeps the current
+proposal, and omitted optional details can be shown as warnings. Title and premise
+are required. Use `minHostVersion: 162.0` when reading or populating this property.
+
+## Chapter outline generation (SDK 1.43 / host 167)
+
+The verified component checks `SupportsChapterOutlineGeneration` before calling
+`RegisterChapterOutlineGenerator(IPluginChapterOutlineService)`. Set
+`minHostVersion` to `167.0` for these types. The request supplies the current
+outline, detached reference text, author instructions and output preferences.
+It supports Generate, Continue, Expand, Revise and Alternatives. In Alternatives
+mode, an initial result offers three directions. A follow-up with
+`SelectedDirection` expands the chosen direction into Markdown. Regeneration can
+supply `PreviousProposal` and `RevisionInstruction`.
+
+`PluginChapterOutlineProgress` carries status, provisional Markdown and optional
+planning notes. Stop or component unload cancels work. The host checks target
+identity before applying or saving the outline, saving an outline version or
+creating a chapter from the proposal.
+
+## Create prompt detail (SDK 1.44 / host 178)
+
+The verified component checks `SupportsPromptDetailDrafts` before calling
+`RegisterPromptDetailDrafter(IPluginPromptDetailDraftService)`. Set
+`minHostVersion` to `178.0` for these types.
+
+`PluginPromptDetailDraftRequest` carries one detail type, the author's brief,
+current form values and an optional `StoryId`. With `IncludeReferenceContext`
+enabled, a null story ID limits references to global prompt details. Turning
+reference context off skips that selection. Chapter data is outside this request.
+
+`GenerateAsync` reports transient status through `IProgress<string>` and returns
+proposed text, plus optional name, age and category fields. The host owns
+cancellation, target validation and per-field approval in **Create prompt detail**.
+Templates and item dependencies are outside the result. The existing Prompt setup
+entry-management action continues to use its own lifecycle.

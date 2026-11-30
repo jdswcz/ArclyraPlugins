@@ -78,3 +78,9 @@ Plugins using the new enum must declare minimum host `71.0`; older plugins retai
 their insert/selection semantics.
 
 See the [compilable editor example](SamplePlugins/Arclyra.SdkExamples/SdkUsageExamples.cs) for a reviewed selection-or-document action.
+
+## Shared Markdown editor toolbar (host 119 and later)
+
+The built-in Markdown editor exposes the verified Arclyra AI rewrite action in the Workspace draft and editable version buffers from host 119 and in Smart Builder's shared editor from host 120. The host pins the source and selection, checks the registration and target when applying, and revokes pending work on hide or unload. Accepting a proposal edits the buffer with Undo. The author still decides when to save.
+
+Ordinary plugins continue to use their registered editor action menus. A plugin that replaces the editor supplies its own toolbar. These host integrations use the existing SDK editor action contracts.

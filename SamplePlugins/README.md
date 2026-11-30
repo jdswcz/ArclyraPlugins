@@ -1,8 +1,8 @@
 # SDK samples and usage recipes
 
-The source examples now reference SDK **1.39.0**. `Arclyra.PluginTemplate` retains its minimal host **78.0** baseline, while `Arclyra.SamplePlugin` requires host **150.0** because it now registers public Kitty help (its source-bound generator separately requires 92). [SDK recipes](Arclyra.SdkExamples/README.md) include opt-in helpers for host 86 summary progress, host 92 source-bound generation, host 104 trusted-only review result progress, and host 115 structured working-draft IDs and host 150 public Kitty help registration. Always choose the minimum host required by APIs actually called; SDK package and host versions are independent.
+The source examples build against SDK **1.44.0**. `Arclyra.PluginTemplate` retains its minimal host **78.0** baseline, while `Arclyra.SamplePlugin` requires host **150.0** for its public Kitty help registration. Its source-bound generator separately requires host 92. [SDK recipes](Arclyra.SdkExamples/README.md) cover summary progress, source-bound generation, prompt-review progress, working-draft IDs, Kitty help and Kitty tutorials. Choose the minimum host for the newest API your plugin calls.
 
-Build the local SDK package first if 1.39.0 is unavailable from your configured NuGet feed. From the repository root on Windows with .NET 8:
+Build the local SDK package first if 1.44.0 is unavailable from your configured NuGet feed. From the repository root on Windows with .NET 8:
 
 ```powershell
 dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget

@@ -1,12 +1,13 @@
 # Compilable SDK recipes
 
-[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in SDK **1.39.0** helpers, verified against read-only ArclyraWritingStudio **dev** commit `520e219a77c708a362142c323a42a3c57e3bfe1b`. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
+[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in helpers that compile against SDK **1.44.0**. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
 
 | Helper | Minimum host | Manifest capabilities | Caller responsibility |
 | --- | --- | --- | --- |
 | `ReadMemoryAsync` | 72.0 | `story.read` | Inspect `Status`; outdated text is for review, not current continuity. |
 | `ReadSavedWorkingRevision` | 115.0 | `story.read` | Read `CurrentDraftContent` and structured `CurrentDraftId` from the same fresh chapter snapshot; null ID may mean legacy-only text. Recheck the source before relying on it. |
 | `RegisterPublicKittyHelp` | 150.0 | **None** | Register public, non-sensitive static usage topics during plugin initialization. This does not expose chat, story context or inference access. |
+| `RegisterKittyTutorial`, `AttachKittyTutorial` | 166.0 | **None** for the tutorial | Register during initialization. Attach to a WPF view on its UI thread and dispose the session on unload. |
 | `RefreshMemoryAsync` | 72.0 | `story.read`, `ai.summarize` | Invoke after an explicit request; outdated author edits require approval in host UI. |
 | `SummarizeAsync` | 70.0 | `ai.summarize` | Supply complete prose; recheck source freshness and review the returned proposal. |
 | `ReviewPromptFields` | 66.0 | `ui.dialogs`, `prompt.read`, `ui.aiGenerationToolbar` | Use in an owned toolbar invocation. After confirmation, revalidate the website before inserting either field. Browser insertion also needs `aiGeneration.browserAccess`. |
@@ -29,6 +30,24 @@ The browser helper only acquires a lease. Return from the initiating toolbar act
 Call `RegisterPublicKittyHelp` once from `InitializeAsync` on host 150+, before returning. The SDK accepts up to 24 unique, plugin-local slugs (lowercase ASCII alphanumeric with hyphen separators), with titles up to 120, keywords up to 500, and help text up to 2,000 characters. Supply only static public usage instructions and exact visible UI labels. The registration is revoked on unload, disable or reload. It does not launch inference or authorize Kitty's navigation tools. The example fails clearly if the optional host registry is absent; the minimal template does not call it and therefore retains its earlier minimum host.
 
 `IPluginAssistantChatService` (SDK 1.38 / host 140) and `IPluginArclyraAiOnboarding` (SDK 1.36/1.37 / host 134/136) are available only to the verified Arclyra AI first-party component. An ordinary sample cannot register them. See [host services](../../host-services-api.md) and [trusted components](../../trusted-components.md).
+
+## Kitty tutorials (SDK 1.42 / host 166)
+
+Call `RegisterKittyTutorial` from `InitializeAsync`. Name visible controls `ChapterSelector` and `IndexPreview` in the view's WPF namescope, then wire up the session on that view's UI thread:
+
+```csharp
+IPluginKittyTutorialSession? tour = null;
+view.Loaded += (_, _) => tour ??= SdkUsageExamples.AttachKittyTutorial(context, view);
+view.Unloaded += (_, _) =>
+{
+    tour?.Dispose();
+    tour = null;
+};
+// When the view moves to its review state:
+tour?.SetState("review");
+```
+
+The example starts in `setup`, the first registered state. If the view opens directly in review, set `review` after attaching. The view must be hosted in the active main window. The host revokes registration when the plugin unloads. See [tutorial limits and lifecycle](../../host-services-api.md#kitty-tutorials-sdk-142--host-166).
 
 ## Source-bound generation and prompt review limitations
 

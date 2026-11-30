@@ -1,4 +1,4 @@
-# Arclyra Sample Plugin — SDK 1.39.0
+# Arclyra Sample Plugin — SDK 1.44.0
 
 This intentionally harmless demo illustrates ordinary SDK UI, data, command, event and direct-generation extension points. The source project and manifest version are **1.6.4**, and the minimum host is **150.0** because this version actively registers a Kitty help topic (SDK 1.39). The demo generator separately uses SDK 1.33 source leases (host 92). This remains an **ordinary plugin**, not a trusted first-party component.
 
@@ -16,7 +16,7 @@ Unlike the help registry, `IPluginAssistantChatService` is **first-party only**;
 
 ## Build
 
-From the repository root on Windows with the .NET 8 SDK, first create the local SDK NuGet package if SDK 1.39.0 is not published:
+From the repository root on Windows with the .NET 8 SDK, first create the local SDK NuGet package if SDK 1.44.0 is not published:
 
 ```powershell
 dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget
