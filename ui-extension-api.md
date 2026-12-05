@@ -626,7 +626,7 @@ are required. Use `minHostVersion: 162.0` when reading or populating this proper
 The verified component checks `SupportsChapterOutlineGeneration` before calling
 `RegisterChapterOutlineGenerator(IPluginChapterOutlineService)`. Set
 `minHostVersion` to `167.0` for these types. The request supplies the current
-outline, detached reference text, author instructions and output preferences.
+outline, detached reference text, author instructions and output preferences. The host resolves the prompt detail version assigned to the target chapter when building the reference snapshot for each generation.
 It supports Generate, Continue, Expand, Revise and Alternatives. In Alternatives
 mode, an initial result offers three directions. A follow-up with
 `SelectedDirection` expands the chosen direction into Markdown. Regeneration can

@@ -28,9 +28,15 @@ Ordinary plugins cannot unlock this service through capability declarations, an 
 
 ## First-launch AI onboarding (SDK 1.36/1.37 / host 134/136)
 
-The host accepts `IPluginArclyraAiOnboarding` **only** from an already loaded, signature-verified Arclyra AI Trusted Component; ordinary plugins cannot register this interface or acquire trust by naming it. `IsReadyForOnboarding` reports whether the local model, runtime and refusal repair are ready. `InstallCompactForOnboardingAsync(confirm, progress, cancellationToken)` reuses ready assets or sets up Compact with an explicit download/disk approval callback. Approval is required before downloads. Cancellation retains resumable partial downloads; callers must handle cancellation and setup errors.
+The host accepts `IPluginArclyraAiOnboarding` **only** from an already loaded, signature-verified Arclyra AI Trusted Component; ordinary plugins cannot register this interface or acquire trust by naming it. `IsReadyForOnboarding` reports whether the local model, runtime and refusal repair are ready. `InstallCompactForOnboardingAsync(confirm, progress, cancellationToken)` keeps its historical name for binary compatibility. Current Arclyra AI reuses a ready installation or, with **Auto (recommended)** selected, uses installed RAM, CPU and compatible GPU resources to select and prepare a model without benchmarking. An existing Legacy setup can reuse its installed model or prepare Legacy Compact. The callback approves the selected model’s downloads and disk requirements. Cancellation retains resumable partial downloads; callers must handle cancellation and setup errors.
 
-`PluginArclyraAiDownloadPlan` reports model name, remaining download bytes and disk requirements. `PluginArclyraAiSetupProgress` reports message, optional completion fraction, stage, ready state and optional byte counters. SDK 1.37 / host 136 includes `PluginArclyraAiSetupStage.RefusalRepair`. The first-run setup prepares CUDA plus CPU fallback when applicable and the managed CPU refusal-repair helper before marking setup ready. Normal Arclyra AI model selection and benchmarking remain separate.
+`PluginArclyraAiDownloadPlan` reports model name, remaining download bytes and disk requirements. `PluginArclyraAiSetupProgress` reports message, optional completion fraction, stage, ready state and optional byte counters. SDK 1.37 / host 136 includes `PluginArclyraAiSetupStage.RefusalRepair`. The first-run setup prepares the selected runtime and refusal-repair components before marking setup ready. A model change or Legacy performance evaluation in the Arclyra AI settings is a separate workflow.
+
+## Arclyra AI component updates
+
+The host checks for a newer verified Arclyra AI package in the background at startup. The running host installs and activates a compatible update, shutting down the previous component and canceling its active work. Plugin-owned UI and registrations are released during unload. The host retains the previous package until activation succeeds and reloads it if activation fails. Models and local settings are retained. The host can recover an interrupted replacement at startup.
+
+This is the host lifecycle for the verified Arclyra AI component. Plugin authors should observe cancellation and release registrations, views and ongoing tasks in their normal shutdown implementation.
 
 ## Kitty assistant registration (SDK 1.38 / host 140)
 

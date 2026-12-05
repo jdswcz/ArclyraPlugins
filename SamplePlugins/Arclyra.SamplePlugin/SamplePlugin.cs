@@ -29,6 +29,8 @@ public sealed class SamplePlugin : IArclyraPlugin
     private const string SmartBuilderTransformId = "com.arclyra.plugins.sample.smartBuilder.transform";
     private const string StoryOverviewPanelId = "com.arclyra.plugins.sample.storyOverview.panel";
     private const string NewStoryWizardStepId = "com.arclyra.plugins.sample.newStoryWizard.step";
+    private const string NewStoryWizardTutorialId = "wizard-helper";
+    private const string NewStoryWizardTutorialTarget = "SampleWizardHelper";
     private const string EntryManagementPanelId = "com.arclyra.plugins.sample.entryManagement.crud";
     private const string StoryListActionButtonId = "com.arclyra.plugins.sample.storyList.summary";
     private const string RuntimePromptDetailPrefix = "com.arclyra.plugins.sample.runtimePromptDetail";
@@ -57,6 +59,14 @@ public sealed class SamplePlugin : IArclyraPlugin
             "Try the sample provider",
             "sample demo provider about blank",
             "Open the Arclyra Sample Plugin settings and register the demo provider. It opens about:blank for testing the browser workflow and never contacts an AI service."));
+
+        context.KittyTutorials?.Register(new PluginKittyTutorial(
+            NewStoryWizardTutorialId,
+            "Sample Plugin wizard helper",
+            [
+                new("title-helper", "setup", NewStoryWizardTutorialTarget,
+                    "Choose Use sample title to fill the Working title field. You can edit the title before creating the story.")
+            ]));
 
         RegisterCommands(context);
         RegisterMenuItems(context);
@@ -732,7 +742,7 @@ public sealed class SamplePlugin : IArclyraPlugin
             context.UiRegistry.RegisterNewStoryWizardStep(new PluginNewStoryWizardStepRegistration(
                 NewStoryWizardStepId,
                 "Sample Plugin Draft Tweaks",
-                wizardContext => CreateNewStoryWizardDemoCard(wizardContext),
+                wizardContext => CreateNewStoryWizardDemoCard(context, wizardContext),
                 ValidateAsync: wizardContext =>
                 {
                     PluginNewStoryWizardDraftDto draft = wizardContext.DraftEditor?.GetDraft() ?? wizardContext.Draft;
@@ -788,9 +798,10 @@ public sealed class SamplePlugin : IArclyraPlugin
         return CreateFormCard("Sample Story Overview Tools", "Plugins can read and update the built-in story overview title and premise/synopsis through a host-mediated context.", titleBox, synopsisBox, applyButton);
     }
 
-    private static FrameworkElement CreateNewStoryWizardDemoCard(PluginNewStoryWizardStepContext wizardContext)
+    private static FrameworkElement CreateNewStoryWizardDemoCard(
+        IPluginContext context, PluginNewStoryWizardStepContext wizardContext)
     {
-        return wizardContext.BuiltInStepId switch
+        FrameworkElement card = wizardContext.BuiltInStepId switch
         {
             "title" => CreateWizardSampleButton(
                 "Sample title helper",
@@ -829,6 +840,21 @@ public sealed class SamplePlugin : IArclyraPlugin
                 }),
             _ => CreateWizardSampleSummaryCard(wizardContext)
         };
+
+        if (wizardContext.BuiltInStepId == "title" && context.KittyTutorials is { } tutorials)
+        {
+            NameScope.SetNameScope(card, new NameScope());
+            card.RegisterName(NewStoryWizardTutorialTarget, card);
+            IPluginKittyTutorialSession? tutorial = null;
+            card.Loaded += (_, _) => tutorial ??= tutorials.Attach(NewStoryWizardTutorialId, card);
+            card.Unloaded += (_, _) =>
+            {
+                tutorial?.Dispose();
+                tutorial = null;
+            };
+        }
+
+        return card;
     }
 
     private static FrameworkElement CreateWizardSampleButton(

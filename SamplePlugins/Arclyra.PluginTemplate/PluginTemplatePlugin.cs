@@ -20,6 +20,8 @@ public sealed class PluginTemplatePlugin : IArclyraPlugin
         cancellationToken.ThrowIfCancellationRequested();
 
         context.Logger.LogInformation("Arclyra Plugin Template initialized.");
+        // See the SDK recipes for optional Kitty help and tutorials. A plugin that
+        // calls the tutorial API must require host 166 or newer in plugin.json.
         return Task.CompletedTask;
     }
 

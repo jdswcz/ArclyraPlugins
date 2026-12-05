@@ -47,7 +47,7 @@ view.Unloaded += (_, _) =>
 tour?.SetState("review");
 ```
 
-The example starts in `setup`, the first registered state. If the view opens directly in review, set `review` after attaching. The view must be hosted in the active main window. The host revokes registration when the plugin unloads. See [tutorial limits and lifecycle](../../host-services-api.md#kitty-tutorials-sdk-142--host-166).
+The example starts in `setup`, the first registered state. If the view opens directly in review, set `review` after attaching. The view must be hosted in the active main window. The host revokes registration when the plugin unloads. See [tutorial limits and lifecycle](../../host-services-api.md#kitty-tutorials-sdk-142--host-166) and the [installable wizard example](../Arclyra.SamplePlugin/README.md#kitty-tutorial-in-the-new-story-wizard).
 
 ## Source-bound generation and prompt review limitations
 

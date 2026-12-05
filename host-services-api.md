@@ -233,4 +233,4 @@ invalid registrations fail initialization. Definitions are copied on registratio
 register before initialization finishes and attach afterwards. Use static public
 instructions without manuscript content or secrets.
 
-See the [compilable WPF example](SamplePlugins/Arclyra.SdkExamples/README.md#kitty-tutorials-sdk-142--host-166).
+See the [compilable WPF example](SamplePlugins/Arclyra.SdkExamples/README.md#kitty-tutorials-sdk-142--host-166) and the [New Story Wizard tutorial](SamplePlugins/Arclyra.SamplePlugin/README.md#kitty-tutorial-in-the-new-story-wizard) in the installable sample.

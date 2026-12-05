@@ -1,8 +1,8 @@
 # SDK compatibility and migration
 
-**SDK 1.44.0** ships with Arclyra Writing Studio build **180** (December 1, 2026). Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master at `ceebab2`](https://github.com/jdswcz/ArclyraWritingStudio/commit/ceebab2297eff5f161327a8fc2da9edffad10cd9)
+**SDK 1.44.0** is the SDK version used by Arclyra Writing Studio **dev** build **193**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio dev, build 193 (`5855c85`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/5855c85e4f4959b06054c8c854f8d06b89a6dd2a)
 
-The SDK C# sources, project metadata and packaging targets match the source commit. The NuGet README and sample projects use this repository's standalone layout. The template retains host **78.0** and SamplePlugin retains host **150.0** for its static Kitty help topic. The opt-in Kitty tutorial recipe requires host **166.0**.
+The SDK contracts and packaging targets follow the source commit. The NuGet README and sample projects use this repository's standalone layout. The template requires host **78.0**. SamplePlugin and the opt-in Kitty tutorial recipe require host **166.0**.
 
 ## Additive milestones
 
@@ -43,7 +43,7 @@ The SDK C# sources, project metadata and packaging targets match the source comm
 | 1.33 | 92 | Opt-in source-bound direct generation lease and unapproved interrupted-preview exception; host 93 adds explicit keep/restart choices. |
 | 1.34 | 102 | Trusted-only read-only prompt-review contracts; host 104 optionally streams validated cumulative suggestion snapshots. |
 | 1.35 | 115 | Optional `PluginChapterDto.CurrentDraftId` identifies the saved structured working/displayed revision supplying `CurrentDraftContent`; null for legacy-only text. |
-| 1.36 | 134 | Verified-first-party `IPluginArclyraAiOnboarding` provides on-demand Compact model setup, readiness, download approval, progress and cancellation. |
+| 1.36 | 134 | Verified-first-party `IPluginArclyraAiOnboarding` provides first-launch readiness, download approval, progress and cancellation. The current component can select the recommended model by hardware under the existing method name. |
 | 1.37 | 136 | `PluginArclyraAiSetupStage.RefusalRepair` and first-launch preparation of runtime/refusal repair, including GPU with CPU fallback when supported. |
 | 1.38 | 140 | Verified-first-party local Kitty assistant backend: `IPluginAssistantChatService`, bounded sources/history, streaming status and revocable registration. |
 | 1.39 | 150 | Ordinary plugins register up to 24 public, static `PluginKittyHelpTopic` records via optional `IPluginContext.KittyHelp`, without exposing chat or user data. |

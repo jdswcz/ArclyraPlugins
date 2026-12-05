@@ -1,6 +1,6 @@
 # Arclyra Plugin Developer Guide
 
-This guide documents SDK **1.44.0** as shipped with Arclyra Writing Studio build **180** on December 1, 2026. See [Compatibility and migration](sdk-compatibility.md) for the minimum host build for each API. [ArclyraWritingStudio master at `ceebab2`](https://github.com/jdswcz/ArclyraWritingStudio/commit/ceebab2297eff5f161327a8fc2da9edffad10cd9)
+This guide documents SDK **1.44.0** against Arclyra Writing Studio **dev** build **193**. See [Compatibility and migration](sdk-compatibility.md) for the minimum host build for each API. [ArclyraWritingStudio dev, build 193 (`5855c85`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/5855c85e4f4959b06054c8c854f8d06b89a6dd2a)
 
 `src/Arclyra.PluginSdk` contains the SDK source and packaging helpers. [Sample projects and SDK recipes](SamplePlugins/README.md) show how to build against this version, including when you need to pack it locally.
 
@@ -150,7 +150,7 @@ Read these pages for the API details that were split out of this root guide:
 
 **SDK 1.35 / host 115** adds `PluginChapterDto.CurrentDraftId`, the stable identity of the structured revision supplying `CurrentDraftContent`. It is null for legacy-only generated text, even when the draft content is nonempty. The property does not expose unsaved editor text or serve as an edit-generation counter. See [story data snapshots](story-data-api.md#snapshot-reads).
 
-**SDK 1.36 / host 134** adds verified-first-party `IPluginArclyraAiOnboarding` for first-launch local model setup. **SDK 1.37 / host 136** adds the `RefusalRepair` setup stage; the trusted installer prepares GPU runtime with CPU fallback where appropriate and asks for download approval. Ordinary plugins cannot register this trusted contract. See [trusted onboarding](trusted-components.md#first-launch-ai-onboarding-sdk-136137--host-134136).
+**SDK 1.36 / host 134** adds verified-first-party `IPluginArclyraAiOnboarding` for first-launch local model setup. **SDK 1.37 / host 136** adds the `RefusalRepair` setup stage; the trusted installer prepares GPU runtime with CPU fallback where appropriate and asks for download approval. On current hosts with a compatible AI component, first launch can prepare the recommended model from hardware checks. The method retains its historical name. See [trusted onboarding](trusted-components.md#first-launch-ai-onboarding-sdk-136137--host-134136).
 
 **SDK 1.38 / host 140** adds a verified-first-party local Kitty chat backend (`IPluginAssistantChatService`, request/source/turn/progress/result DTOs, `SupportsAssistantChat` and `RegisterAssistantChat`). It is read-only, source-bound and cancellable; it grants no chat/automation privileges to ordinary plugins. See [assistant chat](host-services-api.md#kitty-chat-sdk-138--host-140).
 
@@ -293,7 +293,7 @@ On Windows with .NET 8, build the SDK and create a local NuGet package:
 
 ```bash
 dotnet build src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release
-dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget
+dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget -p:GeneratePackageOnBuild=false
 ```
 
 If the matching version is not available from NuGet, add the local output as a package source:

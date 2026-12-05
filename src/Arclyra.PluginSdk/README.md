@@ -2,7 +2,7 @@
 
 **SDK 1.44.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.44.0.0**.
 
-The SDK sources and packaging helpers match Arclyra Writing Studio build **180**. [ArclyraWritingStudio master at `ceebab2`](https://github.com/jdswcz/ArclyraWritingStudio/commit/ceebab2297eff5f161327a8fc2da9edffad10cd9)
+The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **dev** build **193**. [ArclyraWritingStudio dev, build 193 (`5855c85`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/5855c85e4f4959b06054c8c854f8d06b89a6dd2a)
 
 | SDK | Minimum host | New contracts |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The SDK sources and packaging helpers match Arclyra Writing Studio build **180**
 | 1.33 | 92 | `RequireCurrentSourceSnapshot`, request validity predicate and cancellation, `PluginAiGenerationIncompleteException` for unapproved interrupted previews. Host 93 adds reviewed restart decisions. |
 | 1.34 | 102 | `IPluginPromptReviewService` and related request/target/suggestion/result contracts, registered only via trusted `FirstPartyUiService`. Host 104 adds optional cumulative validated result progress. |
 | 1.35 | 115 | `PluginChapterDto.CurrentDraftId` identifies the saved structured revision behind `CurrentDraftContent`; null for legacy-only text. |
-| 1.36 | 134 | `IPluginArclyraAiOnboarding` first-launch setup, verified first party only. |
+| 1.36 | 134 | `IPluginArclyraAiOnboarding` first-launch setup for the verified component. The component chooses the model. |
 | 1.37 | 136 | Setup progress can report `RefusalRepair`; trusted install prepares CPU fallback and managed repair components. |
 | 1.38 | 140 | `IPluginAssistantChatService` local read-only Kitty chat, verified first party only. |
 | 1.39 | 150 | `IPluginContext.KittyHelp` for public static plugin usage topics; available to ordinary plugins. |

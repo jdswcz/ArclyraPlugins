@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Version>1.6.4</Version>
+    <Version>1.7.0</Version>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <ArclyraPluginPackageName>SamplePlugin.arcplugin</ArclyraPluginPackageName>
   </PropertyGroup>
