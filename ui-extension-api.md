@@ -629,13 +629,19 @@ The verified component checks `SupportsChapterOutlineGeneration` before calling
 outline, detached reference text, author instructions and output preferences. The host resolves the prompt detail version assigned to the target chapter when building the reference snapshot for each generation.
 It supports Generate, Continue, Expand, Revise and Alternatives. In Alternatives
 mode, an initial result offers three directions. A follow-up with
-`SelectedDirection` expands the chosen direction into Markdown. Regeneration can
-supply `PreviousProposal` and `RevisionInstruction`.
+`SelectedDirection` expands the chosen direction in the requested format.
+Regeneration can supply `PreviousProposal` and `RevisionInstruction`.
 
-`PluginChapterOutlineProgress` carries status, provisional Markdown and optional
+`PluginChapterOutlineProgress` carries status, provisional outline text and optional
 planning notes. Stop or component unload cancels work. The host checks target
 identity before applying or saving the outline, saving an outline version or
 creating a chapter from the proposal.
+
+SDK 1.49 / host 209 adds `PluginChapterOutlineRequest.OutputFormat`. Markdown is
+the default. A generator that advertises `SupportsOutputFormats` can also handle
+`PlainText` and `NumberedSceneList`. Put text in the requested format in the
+existing `Markdown` properties on progress and results. The interface defaults
+to Markdown support only.
 
 ## Create prompt detail (SDK 1.44 / host 178)
 
@@ -652,4 +658,48 @@ reference context off skips that selection. Chapter data is outside this request
 proposed text, plus optional name, age and category fields. The host owns
 cancellation, target validation and per-field approval in **Create prompt detail**.
 Templates and item dependencies are outside the result. The existing Prompt setup
-entry-management action continues to use its own lifecycle.
+entry-management action continues to use its own lifecycle. Host 195 and later
+also support the shared Studio workflow below.
+
+## Prompt Detail Studio (SDK 1.46 / host 195)
+
+The verified component checks `SupportsPromptDetailStudio` before calling
+`RegisterPromptDetailStudio(IPluginPromptDetailStudioService)`. The host opens
+Studio for create and edit workflows, including alternative versions. The
+optional `PluginEntryManagementActionContext.StudioTarget` carries a detached
+snapshot of the active editor target. On the first-party path,
+`OpenPromptDetailStudioAsync(action)` opens the host-owned Studio for a guarded
+entry action.
+
+The service selects eligible sources, previews the prompt, generates cancellable
+proposals or findings, and loads and saves workspace-scoped presets. A request
+can include a previous proposal or an editor selection with surrounding text.
+Streamed Markdown and thinking are provisional. The host owns review, target
+validation and applying or saving the approved fields or version.
+
+SDK 1.47 / host 206 adds `SupportsOutputFormatting` to the Studio options. With
+support enabled, `PluginPromptDetailSettings.OutputFormat` selects Markdown
+(default) or plain text. `PreserveStructure` uses nonblank `Working.Text` as
+the format and layout for a whole-detail proposal and takes precedence over
+plain-text output. For selection edits, both `PreservesWorkingStructure` and
+`UsesPlainText` are false. `IsPlainTextProposal` signals how to present the
+result.
+
+SDK 1.50 / host 220 introduced `NativeThinkingEnabledByDefault` and
+`NativeThinkingOverride`. The current Arclyra AI retains both fields for
+compatibility. From host 223 with Arclyra AI 0.5.58, Standard and Creative use
+the global native-thinking preference. `PluginPromptDetailSettings.Thinking`
+still controls Legacy planning.
+
+## Chapter improvement (SDK 1.51 / host 229)
+
+The verified component checks `SupportsChapterImprovement` before registering
+`IPluginChapterImprovementService` via `RegisterChapterImprover`. It advertises
+readiness and accepts `PluginChapterImprovementRequest` with captured chapter
+context, outline and text. The operation fills missing outline beats, expands
+chapter details or smooths scene transitions.
+
+`ProposeAsync` reports cancellable `PluginAiGenerationProgress` and returns
+the proposed text and status. The host revalidates the captured source and owns
+manual review, application and revision persistence. The service receives no
+write callback. See [outline and activity metadata](ai-generation-api.md#chapter-outline-and-editor-activity-sdk-151--host-229).

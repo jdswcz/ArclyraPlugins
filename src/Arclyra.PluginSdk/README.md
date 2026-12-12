@@ -1,8 +1,8 @@
 # Arclyra Plugin SDK
 
-**SDK 1.44.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.44.0.0**.
+**SDK 1.51.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.51.0.0**.
 
-The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **dev** build **193**. [ArclyraWritingStudio dev, build 193 (`5855c85`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/5855c85e4f4959b06054c8c854f8d06b89a6dd2a)
+The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **231**. [ArclyraWritingStudio master, build 231 (`0618dd9`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/0618dd9f815ab3affbbf9fd9768c974af2920d67)
 
 | SDK | Minimum host | New contracts |
 | --- | --- | --- |
@@ -19,6 +19,13 @@ The SDK sources and packaging helpers match the public contracts of Arclyra Writ
 | 1.42 | 166 | Optional `IPluginContext.KittyTutorials` for static WPF tours from ordinary plugins. |
 | 1.43 | 167 | Trusted `IPluginChapterOutlineService` for reviewed Markdown plans and alternative directions. |
 | 1.44 | 178 | Trusted `IPluginPromptDetailDraftService` for a single author-reviewed prompt detail proposal. |
+| 1.45 | 194 | Numbered web sources on verified Kitty replies. |
+| 1.46 | 195 | Trusted Prompt Detail Studio registration and optional editor target snapshots. |
+| 1.47 | 206 | Studio Markdown or plain-text output and optional structure preservation. |
+| 1.48 | 207 | Optional Kitty Story Actions inference on the verified backend and transient thinking progress. |
+| 1.49 | 209 | Optional plain-text and numbered-scene outline formats. |
+| 1.50 | 220 | Studio thinking override fields retained for binary compatibility. Current Arclyra AI uses the global native-thinking preference. |
+| 1.51 | 229 | Trusted chapter improvement proposals and optional outline and activity metadata for direct generators. |
 
 See [developer guide](https://github.com/jdswcz/ArclyraPlugins/blob/master/README.md), [compatibility matrix](https://github.com/jdswcz/ArclyraPlugins/blob/master/sdk-compatibility.md), [Kitty help, tutorials and host services](https://github.com/jdswcz/ArclyraPlugins/blob/master/host-services-api.md), [story data](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-data-api.md), [local summaries](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-summary-api.md), [AI generation](https://github.com/jdswcz/ArclyraPlugins/blob/master/ai-generation-api.md) and [Smart Builder / prompt review](https://github.com/jdswcz/ArclyraPlugins/blob/master/smart-builder-api.md).
 

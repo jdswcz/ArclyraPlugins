@@ -10,6 +10,9 @@ public sealed record PluginAiGenerationRequest(
     string? ChapterId = null,
     int? ChapterNumber = null)
 {
+    /// <summary>The exact outline active in the editor when generation started, if available.</summary>
+    public string? ChapterOutline { get; init; }
+
     /// <summary>Optional host-owned story/plugin-scoped persistence for direct generators.</summary>
     public PluginAiConversation? Conversation { get; init; }
 
@@ -86,7 +89,11 @@ public sealed class PluginAiGenerationProgress
 /// <summary>
 /// Result returned by a plugin AI generator.
 /// </summary>
-public sealed record PluginAiGenerationResult(string GeneratedChapterDraft, string? StatusMessage = null);
+public sealed record PluginAiGenerationResult(string GeneratedChapterDraft, string? StatusMessage = null)
+{
+    /// <summary>Optional concise completion text for the activity shown inside the chapter editor.</summary>
+    public string? ActivityStatus { get; init; }
+}
 
 /// <summary>
 /// Handles a plugin-owned AI generation request.

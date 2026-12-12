@@ -78,6 +78,18 @@ Use `IPluginContext.AiGenerationWindowService` for audited, host-mediated operat
 AI provider and AI generation window notifications are documented in the [Events API](events.md).
 
 
+## Chapter outline and editor activity (SDK 1.51 / host 229)
+
+`PluginAiGenerationRequest.ChapterOutline` carries the exact active editor
+outline captured at generation time, when available. It can be null. A direct
+generator can use this snapshot to plan the chapter alongside `ChapterPrompt`.
+
+Set `PluginAiGenerationResult.ActivityStatus` to optionally display a concise
+completion message in the chapter editor's activity area. Keep the chapter text
+in `GeneratedChapterDraft` and the normal result status in `StatusMessage`.
+Both new properties are init-only and preserve the existing constructors.
+Packages using them require host 229 or later.
+
 ## Story conversation transactions (SDK 1.1)
 
 The host supplies stable story/chapter IDs and an optional `request.Conversation`.

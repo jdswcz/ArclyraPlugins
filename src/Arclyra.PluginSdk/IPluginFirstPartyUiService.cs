@@ -50,10 +50,26 @@ public interface IPluginFirstPartyUiService
     void RegisterPromptDetailDrafter(IPluginPromptDetailDraftService service)
         => throw new NotSupportedException("Prompt-detail drafts require Arclyra 178 or newer.");
 
+    /// <summary>Whether this host offers the shared, host-owned Prompt Detail Studio.</summary>
+    bool SupportsPromptDetailStudio => false;
+
+    void RegisterPromptDetailStudio(IPluginPromptDetailStudioService service)
+        => throw new NotSupportedException("Prompt Detail Studio requires Arclyra 195 or newer.");
+
+    /// <summary>Opens the Studio for an existing guarded Prompt setup action.</summary>
+    Task OpenPromptDetailStudioAsync(PluginEntryManagementActionContext action)
+        => throw new NotSupportedException("Prompt Detail Studio requires Arclyra 195 or newer.");
+
     /// <summary>Older hosts keep the manual chapter outline workflows.</summary>
     bool SupportsChapterOutlineGeneration => false;
 
     /// <summary>Registers local planning for the host-owned Chapter Outline Generator.</summary>
     void RegisterChapterOutlineGenerator(IPluginChapterOutlineService service)
         => throw new NotSupportedException("Chapter outline generation requires Arclyra 167 or newer.");
+    /// <summary>Whether the host can review and apply local chapter improvement proposals.</summary>
+    bool SupportsChapterImprovement => false;
+
+    /// <summary>Registers a proposal-only service. Available on host 229 and newer.</summary>
+    void RegisterChapterImprover(IPluginChapterImprovementService service)
+        => throw new NotSupportedException("Chapter improvement requires Arclyra 229 or newer.");
 }

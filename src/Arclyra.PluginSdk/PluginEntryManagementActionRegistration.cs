@@ -53,4 +53,7 @@ public sealed record PluginEntryManagementActionContext(
 
     /// <summary>True for the editable alternative-version surface, never the read-only Main view.</summary>
     public bool IsAlternativeVersion { get; init; }
+
+    /// <summary>Snapshot of the host-owned Studio target, when provided by the editor.</summary>
+    public PluginPromptDetailTarget? StudioTarget { get; init; }
 }

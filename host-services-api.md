@@ -176,6 +176,16 @@ The local `IPluginAssistantChatService` reports readiness through `IsReady` and 
 
 Requests allow questions of at most 16,000 characters, 40 history turns, 8 help and 32 story sources, with a 96,000-character combined source ceiling; a model may apply tighter context limits. Progress contains a status and optionally accumulated answer text. The final `PluginAssistantChatResult` includes text, model identity, completion status, included source IDs and omitted history turns. Cancellation and component unload revoke in-flight requests and late results. Kitty chat does **not** grant arbitrary story reads, filesystem writes, UI execution or approved edit actions. See [trusted components](trusted-components.md).
 
+### Kitty web research sources (SDK 1.45 / host 194)
+
+The verified backend can set `PluginAssistantChatResult.WebSources` to numbered `PluginAssistantChatWebSource` entries. Return only the web evidence actually passed to the model, with the same numbering. The host displays the links with the answer and stores them in chat history. The result constructor and existing help and story source IDs are unchanged.
+
+### Kitty Story Actions inference (SDK 1.48 / host 207)
+
+A verified backend registered through `RegisterAssistantChat` may also implement `IPluginStoryActionInference`. It accepts a host-authored `PluginStoryActionInferenceRequest` with instructions, input, optional grammar, a token limit and a creativity flag. The backend returns text to the host. `PluginAssistantChatProgress.Thinking` carries optional transient thinking text.
+
+The host validates the result and owns tool arguments, captured story data, proposals, review, persistence and Undo. Author approval applies to the exact proposal revision and selected operations. The inference interface provides no story service or approval callback.
+
 ## Plugin help for Kitty (SDK 1.39 / host 150)
 
 Ordinary plugins can supply **public, static usage help**, not an assistant backend. Register help from `IArclyraPlugin.InitializeAsync` using the optional `IPluginContext.KittyHelp` registry:

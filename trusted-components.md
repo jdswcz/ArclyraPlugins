@@ -44,6 +44,8 @@ The same first-party verification gate controls `IPluginFirstPartyUiService.Supp
 
 Public plugin help registration via `IPluginContext.KittyHelp` (SDK 1.39 / host 150) is a **separate ordinary-plugin API**. It grants no trusted component identity or access to chat contents. See [host services](host-services-api.md#plugin-help-for-kitty-sdk-139--host-150).
 
+The verified chat backend can attach [numbered web evidence](host-services-api.md#kitty-web-research-sources-sdk-145--host-194) from host 194 and optionally provide [Story Actions inference](host-services-api.md#kitty-story-actions-inference-sdk-148--host-207) from host 207. The host owns change proposals and validates the author's approval before applying a change.
+
 ## First-party AI proposal services
 
 The verified Arclyra AI component can register one implementation of each service after checking the matching support property on `IPluginFirstPartyUiService`. Ordinary plugin manifests and developer signatures confer no access to these registrations. The host owns cancellation, review and any author-approved application.
@@ -54,5 +56,8 @@ The verified Arclyra AI component can register one implementation of each servic
 | [Story creation warnings](ui-extension-api.md#story-creation-warnings-sdk-141--host-162) | 1.41 | 162 | `PluginStoryCreationResult.Warnings` on the existing story-creation service |
 | [Chapter outline generation](ui-extension-api.md#chapter-outline-generation-sdk-143--host-167) | 1.43 | 167 | `SupportsChapterOutlineGeneration` and `RegisterChapterOutlineGenerator` |
 | [Prompt-detail drafting](ui-extension-api.md#create-prompt-detail-sdk-144--host-178) | 1.44 | 178 | `SupportsPromptDetailDrafts` and `RegisterPromptDetailDrafter` |
+| [Prompt Detail Studio](ui-extension-api.md#prompt-detail-studio-sdk-146--host-195) | 1.46 | 195 | `SupportsPromptDetailStudio` and `RegisterPromptDetailStudio`. SDK 1.47 / host 206 adds output formatting. |
+| [Chapter outline formats](ui-extension-api.md#chapter-outline-generation-sdk-143--host-167) | 1.49 | 209 | `IPluginChapterOutlineService.SupportsOutputFormats` on the existing outline service. |
+| [Chapter improvement](ui-extension-api.md#chapter-improvement-sdk-151--host-229) | 1.51 | 229 | `SupportsChapterImprovement` and `RegisterChapterImprover`. |
 
 The default support properties return `false` and the default registration methods throw `NotSupportedException`. Set `minHostVersion` to the required host because an older installed SDK may lack the type definitions. [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166) are also available to ordinary plugins through their separate registry.
