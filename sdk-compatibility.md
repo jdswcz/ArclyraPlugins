@@ -1,6 +1,6 @@
 # SDK compatibility and migration
 
-**SDK 1.51.0** is the SDK version used by Arclyra Writing Studio **master** build **231**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 231 (`0618dd9`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/0618dd9f815ab3affbbf9fd9768c974af2920d67)
+**SDK 1.63.0** is the SDK version used by Arclyra Writing Studio **master** build **262**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 262 (`caf4b8d`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/caf4b8dfb72d6b849f7298186da49ffb7da31389)
 
 The SDK contracts and packaging targets follow the source commit. The NuGet README and sample projects use this repository's standalone layout. The template requires host **78.0**. SamplePlugin and the opt-in Kitty tutorial recipe require host **166.0**.
 
@@ -59,10 +59,22 @@ The SDK contracts and packaging targets follow the source commit. The NuGet READ
 | 1.49 | 209 | Optional plain-text and numbered-scene [chapter outline formats](ui-extension-api.md#chapter-outline-generation-sdk-143--host-167). |
 | 1.50 | 220 | Nullable Studio thinking override fields. Host 223+ with the current Arclyra AI follows its global native-thinking preference. |
 | 1.51 | 229 | Trusted [chapter improvement](ui-extension-api.md#chapter-improvement-sdk-151--host-229) proposals and optional direct-generation `ChapterOutline` / `ActivityStatus` properties. |
+| 1.52 | 233 | Optional `IPluginArclyraAiModelOnboarding` for model and quality selection during first launch. |
+| 1.53 | 234 | Trusted [story illustration service](ui-extension-api.md#local-story-illustrations-sdk-153--host-234) and host-owned image gallery. |
+| 1.54 | 237 | [Structured plain text](ui-extension-api.md#structured-plain-text-sdk-154155--host-237241) output in Prompt Detail Studio. |
+| 1.55 | 241 | Optional Studio `ProposalNotice` for usable proposals with incomplete content or formatting. |
+| 1.56 | 243 | Trusted [story audio studio](ui-extension-api.md#local-story-audio-sdk-156--host-243) for chapter narration and audiobook export. |
+| 1.57 | 245 | [Download confirmation dialog](host-services-api.md#download-confirmation-sdk-157--host-245), optional image and onboarding download requirements, and a trusted character voice editor. |
+| 1.58 | 246 | Optional `IPluginProtectedStorageService.IsWorkspaceEncrypted` reports data-file encryption status. |
+| 1.59 | 248 | Optional [Kitty context tools](host-services-api.md#adaptive-kitty-context-sdk-159--host-248) and requests for host-owned Story Actions planning. |
+| 1.60 | 251 | Optional hybrid Kitty context, activity status, completion reasons and read-only reply continuation. |
+| 1.61 | 253 | `RunStoryActionsAsync` keeps a verified backend's model selection across one Story Actions workflow. |
+| 1.62 | 255 | Optional audio direction snapshots and host-mediated `SaveDirectionsAsync`. |
+| 1.63 | 256 | Optional `PluginStoryAudioDirection.SpokenText` stores author-approved synthesis wording for a passage. |
 
 SDK 1.6 also adds built-in [chapter editor actions](editor-actions.md). Reusable [prompt-entry versions](prompt-entry-versions.md) and their assignments are part of the current baseline; older default interface implementations throw `NotSupportedException`. Host 58 groups prompt-detail registrations into **AI tools** and supplies an owned-toolbar return action without changing SDK signatures.
 
-The current SDK assembly identity is `1.2.0.0`, while its package version is `1.51.0` and its file version is `1.51.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
+The current SDK assembly identity is `1.2.0.0`, while its package version is `1.63.0` and its file version is `1.63.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
 
 ## Migration choices
 

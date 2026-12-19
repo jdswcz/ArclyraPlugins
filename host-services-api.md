@@ -65,6 +65,11 @@ authentication is bound to the plugin id, workspace id and logical name, prevent
 a ciphertext copied to another plugin, workspace or name from authenticating there.
 Switching workspaces changes the scope dynamically.
 
+SDK 1.58 / host 246 adds the nullable `IsWorkspaceEncrypted` property. It
+reports data-file encryption for the active workspace. Treat `null` as unknown
+and use the protected path for sensitive temporary output, such as audio previews.
+The host retains ownership of key material.
+
 `PluginDataDirectory` is still the correct place for model/runtime downloads,
 rebuildable caches and non-sensitive settings. Plugins that handle story text,
 prompts, generated answers, correction examples, feedback, learned facts or similar
@@ -124,6 +129,19 @@ current editable proposal, with explicit re-review after edits. Null keeps ordin
 review unchanged. See [full-text review](ui-extension-api.md#full-text-review-sdk-114--host-52).
 
 SDK 1.25 / host 66 adds `PluginTextReviewRequest.Option` for independent editable buffers selected by a checkbox; `PluginDialogInputResult.IsReviewOptionSelected` returns the choice. It cannot be combined with `OriginalText`. See [review choice](ui-extension-api.md#formatted-outline-and-review-choice-sdk-125--host-66).
+
+### Download confirmation (SDK 1.57 / host 245)
+
+`ShowDownloadConfirmation` takes a `PluginDownloadConfirmation` and uses
+the existing `ui.dialogs` capability. Supply resolved download bytes, required
+free bytes and a `GetAvailableBytes` callback for the installation volume.
+The host can call it on a worker thread to refresh the measurement. The callback
+can return `null` when the free space is unknown. Continue only on confirmation.
+The default implementation on older hosts returns `false`.
+
+The trusted onboarding and illustration services can also pass these requirements
+to the host through `PluginArclyraAiDownloadPlan.Requirements` and
+`IPluginStoryImageService.GetDownloadRequirements`.
 
 ## Preferences
 
@@ -185,6 +203,43 @@ The verified backend can set `PluginAssistantChatResult.WebSources` to numbered 
 A verified backend registered through `RegisterAssistantChat` may also implement `IPluginStoryActionInference`. It accepts a host-authored `PluginStoryActionInferenceRequest` with instructions, input, optional grammar, a token limit and a creativity flag. The backend returns text to the host. `PluginAssistantChatProgress.Thinking` carries optional transient thinking text.
 
 The host validates the result and owns tool arguments, captured story data, proposals, review, persistence and Undo. Author approval applies to the exact proposal revision and selected operations. The inference interface provides no story service or approval callback.
+
+### Adaptive Kitty context (SDK 1.59 / host 248)
+
+The verified backend can implement `IPluginAssistantChatAgentService` to
+receive `Location` and an optional `ContextTools` lease for the current turn.
+Location identifies the open story and chapter and carries selection and
+proposal hints. The host checks and bounds read requests for help, story
+discovery, prompt details and versions, chapter context and selected text.
+Lookups stay within the current workspace. Use only returned source IDs in the
+reply. The host revalidates the evidence and revokes the lease after the turn
+or on component unload.
+
+`ProposalStoryId` requests separate host-owned Story Actions planning. The
+host validates the target story and applies changes only after author review.
+Backends without the marker continue to receive the original bounded snapshots.
+
+### Hybrid context and continuation (SDK 1.60 / host 251)
+
+`IPluginAssistantChatHybridService` opts the verified backend into hybrid
+context. The host can prefetch explicit references, and the backend can request
+additional bounded reads or answer directly. `LookupKey`, `Category` and
+`SourceIds` support follow-up and batch lookups through the same lease.
+`PluginAssistantChatProgress.Activity` reports local activity suitable for display.
+
+`PluginAssistantChatResult.CompletionReason` distinguishes completion, the
+output limit and an interrupted stream. `ContinuationText` carries the
+already visible answer prefix when the author resumes a read-only reply.
+The host checks the original evidence again in the active workspace before
+allowing continuation. Story Actions still require a separate proposal and review.
+
+### Story Actions model scope (SDK 1.61 / host 253)
+
+`IPluginStoryActionInference.RunStoryActionsAsync` lets the verified backend
+keep one writing model selected while the host prepares or refines a proposal.
+The host can pass the model identity from the Kitty reply that initiated it.
+The interface default runs the supplied host operation directly. The host
+continues to own validation, cancellation and approval.
 
 ## Plugin help for Kitty (SDK 1.39 / host 150)
 

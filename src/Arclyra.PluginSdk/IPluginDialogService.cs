@@ -6,6 +6,10 @@ namespace Arclyra.PluginSdk;
 /// </summary>
 public interface IPluginDialogService
 {
+    /// <summary>Reviews download and required disk space. Older hosts decline safely.</summary>
+    bool ShowDownloadConfirmation(PluginDownloadConfirmation request, CancellationToken cancellationToken = default)
+        => false;
+
     /// <summary>Shows a single task setup and complete request review. Older hosts fail closed.</summary>
     PluginTextTaskSetupResult ShowTextTaskSetup(PluginTextTaskSetupRequest request, CancellationToken cancellationToken = default)
         => new(false, request.DefaultTaskId, request.DefaultLanguage, string.Empty);
@@ -53,3 +57,10 @@ public enum PluginThreeButtonDialogResult
     No,
     Cancel
 }
+
+/// <summary>Live free-space measurement for a resolved download. The callback may run on a worker thread.</summary>
+public sealed record PluginDownloadRequirements(long DownloadBytes, long RequiredFreeBytes,
+    Func<long?> GetAvailableBytes, string? Volume = null);
+
+public sealed record PluginDownloadConfirmation(string Title, string Message, string ConfirmText,
+    PluginDownloadRequirements Requirements);

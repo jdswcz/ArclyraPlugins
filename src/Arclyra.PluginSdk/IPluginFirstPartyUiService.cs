@@ -29,6 +29,23 @@ public interface IPluginFirstPartyUiService
     void RegisterPromptReviewer(IPluginPromptReviewService service)
         => throw new NotSupportedException("Prompt review requires Arclyra 102 or newer.");
 
+    /// <summary>Whether this trusted host can store and display generated story images.</summary>
+    bool SupportsStoryImages => false;
+
+    /// <summary>Registers a byte-only, local image backend. The host owns all workspace paths and credentials.</summary>
+    void RegisterStoryImageGenerator(IPluginStoryImageService service)
+        => throw new NotSupportedException("Story images require Arclyra 234 or newer.");
+
+    /// <summary>Opens the host image generator with a story picker on its dispatcher.</summary>
+    void OpenStoryImageGenerator() { }
+
+    /// <summary>Whether this trusted host exposes audio actions in Story tools.</summary>
+    bool SupportsStoryAudio => false;
+
+    /// <summary>Registers a read-only local narration studio. Revoked on component unload.</summary>
+    void RegisterStoryAudioStudio(IPluginStoryAudioStudio studio)
+        => throw new NotSupportedException("Story audio requires Arclyra 243 or newer.");
+
     /// <summary>Older hosts do not expose Kitty chat registration.</summary>
     bool SupportsAssistantChat => false;
 

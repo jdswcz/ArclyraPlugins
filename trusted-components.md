@@ -32,6 +32,12 @@ The host accepts `IPluginArclyraAiOnboarding` **only** from an already loaded, s
 
 `PluginArclyraAiDownloadPlan` reports model name, remaining download bytes and disk requirements. `PluginArclyraAiSetupProgress` reports message, optional completion fraction, stage, ready state and optional byte counters. SDK 1.37 / host 136 includes `PluginArclyraAiSetupStage.RefusalRepair`. The first-run setup prepares the selected runtime and refusal-repair components before marking setup ready. A model change or Legacy performance evaluation in the Arclyra AI settings is a separate workflow.
 
+SDK 1.52 / host 233 adds `IPluginArclyraAiModelOnboarding`. The host invokes
+the picker factory on its UI dispatcher. The component resolves the selected
+model and quality before asking for download approval, and can request separate
+confirmation for Creative. Components implementing the base onboarding
+interface can continue to use its original setup flow.
+
 ## Arclyra AI component updates
 
 The host checks for a newer verified Arclyra AI package in the background at startup. The running host installs and activates a compatible update, shutting down the previous component and canceling its active work. Plugin-owned UI and registrations are released during unload. The host retains the previous package until activation succeeds and reloads it if activation fails. Models and local settings are retained. The host can recover an interrupted replacement at startup.
@@ -61,3 +67,15 @@ The verified Arclyra AI component can register one implementation of each servic
 | [Chapter improvement](ui-extension-api.md#chapter-improvement-sdk-151--host-229) | 1.51 | 229 | `SupportsChapterImprovement` and `RegisterChapterImprover`. |
 
 The default support properties return `false` and the default registration methods throw `NotSupportedException`. Set `minHostVersion` to the required host because an older installed SDK may lack the type definitions. [Kitty tutorials](host-services-api.md#kitty-tutorials-sdk-142--host-166) are also available to ordinary plugins through their separate registry.
+
+## First-party story media
+
+| Feature | SDK | Minimum host | Support property and registration |
+| --- | --- | --- | --- |
+| [Story illustrations](ui-extension-api.md#local-story-illustrations-sdk-153--host-234) | 1.53 | 234 | `SupportsStoryImages` and `RegisterStoryImageGenerator` |
+| [Story audio](ui-extension-api.md#local-story-audio-sdk-156--host-243) | 1.56 | 243 | `SupportsStoryAudio` and `RegisterStoryAudioStudio` |
+
+These registrations use the same verified first-party identity. The host owns
+story selection and image storage. The audio studio receives captured manuscript
+text for an explicit user action and can save approved audio directions through
+the host callback supplied with that request.

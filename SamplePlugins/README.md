@@ -1,8 +1,8 @@
 # SDK samples and usage recipes
 
-The source examples build against SDK **1.51.0**. `Arclyra.PluginTemplate` retains its minimal host **78.0** baseline, while `Arclyra.SamplePlugin` requires host **166.0** for its New Story Wizard tutorial. Its source-bound generator separately requires host 92. [SDK recipes](Arclyra.SdkExamples/README.md) cover summary progress, source-bound generation, prompt-review progress, working-draft IDs, Kitty help and Kitty tutorials. Choose the minimum host for the newest API your plugin calls.
+The source examples build against SDK **1.63.0**. `Arclyra.PluginTemplate` retains its minimal host **78.0** baseline, while `Arclyra.SamplePlugin` requires host **166.0** for its New Story Wizard tutorial. Its source-bound generator separately requires host 92. [SDK recipes](Arclyra.SdkExamples/README.md) cover summary progress, source-bound generation, prompt-review progress, working-draft IDs, Kitty help and Kitty tutorials. Choose the minimum host for the newest API your plugin calls.
 
-Build the local SDK package first if 1.51.0 is unavailable from your configured NuGet feed. From the repository root on Windows with .NET 8:
+Build the local SDK package first if 1.63.0 is unavailable from your configured NuGet feed. From the repository root on Windows with .NET 8:
 
 ```powershell
 dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget -p:GeneratePackageOnBuild=false

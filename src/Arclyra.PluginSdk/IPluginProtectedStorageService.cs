@@ -11,6 +11,12 @@ public interface IPluginProtectedStorageService
     string WorkspaceId { get; }
 
     /// <summary>
+    /// Indicates whether the active workspace uses data-file encryption.
+    /// Older hosts return null. Uncertain callers should use the encrypted-workspace path.
+    /// </summary>
+    bool? IsWorkspaceEncrypted => null;
+
+    /// <summary>
     /// Returns true when the named blob exists in the current workspace.
     /// Names are plugin-relative logical paths, for example "feedback/feedback.json".
     /// </summary>

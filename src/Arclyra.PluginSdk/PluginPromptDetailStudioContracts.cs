@@ -17,7 +17,7 @@ public enum PluginPromptDetailOperation { Create, Improve, Expand, Simplify, Che
 public enum PluginPromptDetailDepth { Brief, Standard, Detailed, Exhaustive }
 public enum PluginPromptDetailCreativity { Strict, Balanced, Creative }
 public enum PluginPromptDetailResearch { UseSetting, Off, Automatic, Always }
-public enum PluginPromptDetailOutputFormat { Markdown, PlainText }
+public enum PluginPromptDetailOutputFormat { Markdown, PlainText, StructuredPlainText }
 public enum PluginPromptDetailRole { WorldRule, RelatedEntity, Background, WritingGuidance }
 public enum PluginPromptDetailStatus { Unspecified, EstablishedCanon, Planned, OptionalUnused }
 
@@ -26,6 +26,7 @@ public sealed record PluginPromptDetailStudioOptions(IReadOnlyList<PluginPromptD
     bool SupportsNativeThinking, bool SupportsProtectedPresets)
 {
     public bool SupportsOutputFormatting { get; init; }
+    public bool SupportsStructuredPlainText { get; init; }
     /// <summary>Retained for compatibility. Arclyra AI no longer exposes a Studio-specific thinking override.</summary>
     public bool? NativeThinkingEnabledByDefault { get; init; }
 }
@@ -75,8 +76,11 @@ public sealed record PluginPromptDetailStudioRequest(PluginPromptDetailTarget Ta
         && !string.IsNullOrWhiteSpace(Working.Text);
 
     /// <summary>Whether the selected plain-text format applies to the whole proposal.</summary>
-    public bool UsesPlainText => Selection is null && Settings.OutputFormat == PluginPromptDetailOutputFormat.PlainText
-        && !PreservesWorkingStructure;
+    public bool UsesPlainText => Selection is null && !PreservesWorkingStructure
+        && Settings.OutputFormat is PluginPromptDetailOutputFormat.PlainText or PluginPromptDetailOutputFormat.StructuredPlainText;
+
+    /// <summary>Whether to apply the compact structured format to the whole proposal.</summary>
+    public bool UsesStructuredPlainText => UsesPlainText && Settings.OutputFormat == PluginPromptDetailOutputFormat.StructuredPlainText;
 }
 
 public sealed record PluginPromptDetailPrompt(string System, string User, IReadOnlyList<string> Omitted, int OutputTokens);
@@ -89,6 +93,8 @@ public sealed record PluginPromptDetailStudioResult(PluginPromptDetailDraftResul
     IReadOnlyList<PluginPromptDetailResearchSource> Sources)
 {
     public bool IsPlainTextProposal { get; init; }
+    /// <summary>Optional review status for a recovered proposal with incomplete content or formatting.</summary>
+    public string? ProposalNotice { get; init; }
 }
 
 public sealed record PluginPromptDetailPreset(string Id, string Name, PluginGenerationEntryType Type,

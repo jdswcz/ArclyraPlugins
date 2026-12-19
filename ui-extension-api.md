@@ -691,6 +691,19 @@ compatibility. From host 223 with Arclyra AI 0.5.58, Standard and Creative use
 the global native-thinking preference. `PluginPromptDetailSettings.Thinking`
 still controls Legacy planning.
 
+### Structured plain text (SDK 1.54/1.55 / host 237/241)
+
+SDK 1.54 adds `StructuredPlainText` to `PluginPromptDetailOutputFormat`.
+The Studio offers it when the service advertises `SupportsStructuredPlainText`.
+For an eligible whole-detail proposal, `UsesPlainText` is true for both
+plain-text formats and `UsesStructuredPlainText` identifies the structured
+variant. Selection edits and preservation of the existing structure take
+precedence over the whole-detail format.
+
+SDK 1.55 adds `PluginPromptDetailStudioResult.ProposalNotice`. Supply a concise
+notice when a usable proposal has incomplete content or formatting so the author
+can inspect it during review.
+
 ## Chapter improvement (SDK 1.51 / host 229)
 
 The verified component checks `SupportsChapterImprovement` before registering
@@ -703,3 +716,40 @@ chapter details or smooths scene transitions.
 the proposed text and status. The host revalidates the captured source and owns
 manual review, application and revision persistence. The service receives no
 write callback. See [outline and activity metadata](ai-generation-api.md#chapter-outline-and-editor-activity-sdk-151--host-229).
+
+## Local story illustrations (SDK 1.53 / host 234)
+
+The verified component checks `SupportsStoryImages` before calling
+`RegisterStoryImageGenerator`. Its `IPluginStoryImageService` exposes
+available models, cancellable installation and generation progress. The
+generation request carries a model ID, prompt, optional negative prompt,
+dimensions and optional seed. The service returns PNG bytes.
+
+The host opens the generator and gallery and owns story and chapter assignment,
+workspace storage, encryption and export. `OpenStoryImageGenerator` opens
+the host surface with a story picker. From SDK 1.57 / host 245 the service can
+return optional live disk requirements for the host's download dialog.
+
+## Local story audio (SDK 1.56 / host 243)
+
+The verified component checks `SupportsStoryAudio` before calling
+`RegisterStoryAudioStudio`. The host opens the registered studio on an explicit
+chapter narration or audiobook action. `PluginStoryAudioRequest` carries a
+read-only snapshot of the requested chapters with their source labels and the
+story's character roster.
+
+SDK 1.57 / host 245 adds character age and global scope metadata and the
+optional `CreateCharacterVoiceEditor` factory. It receives the saved
+character's identity, age and description plus a callback that checks whether
+the target is still current. Voice profiles can use workspace-protected storage.
+
+SDK 1.62 / host 255 adds `PluginStoryAudioChapter.Directions` and the optional
+`SaveDirectionsAsync` callback. Directions address one-based passages and
+store speaker and delivery IDs. Save the approved directions for the supplied
+chapters through the callback. The host binds the metadata to the original
+chapter text in the active workspace.
+
+SDK 1.63 / host 256 adds `PluginStoryAudioDirection.SpokenText`. This optional
+field carries author-approved wording for synthesis. Use `null` to speak the
+original passage. Saving it through the audio directions callback leaves the
+captured manuscript text as the source for the story.

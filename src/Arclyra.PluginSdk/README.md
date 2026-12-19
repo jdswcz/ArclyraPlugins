@@ -1,8 +1,8 @@
 # Arclyra Plugin SDK
 
-**SDK 1.51.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.51.0.0**.
+**SDK 1.63.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.63.0.0**.
 
-The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **231**. [ArclyraWritingStudio master, build 231 (`0618dd9`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/0618dd9f815ab3affbbf9fd9768c974af2920d67)
+The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **262**. [ArclyraWritingStudio master, build 262 (`caf4b8d`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/caf4b8dfb72d6b849f7298186da49ffb7da31389)
 
 | SDK | Minimum host | New contracts |
 | --- | --- | --- |
@@ -26,6 +26,18 @@ The SDK sources and packaging helpers match the public contracts of Arclyra Writ
 | 1.49 | 209 | Optional plain-text and numbered-scene outline formats. |
 | 1.50 | 220 | Studio thinking override fields retained for binary compatibility. Current Arclyra AI uses the global native-thinking preference. |
 | 1.51 | 229 | Trusted chapter improvement proposals and optional outline and activity metadata for direct generators. |
+| 1.52 | 233 | Trusted first-launch model and quality picker. |
+| 1.53 | 234 | Trusted story illustration backend with host-owned gallery and storage. |
+| 1.54 | 237 | Structured plain text in Prompt Detail Studio. |
+| 1.55 | 241 | Optional Studio review notice for incomplete content or formatting. |
+| 1.56 | 243 | Trusted story audio studio for chapter narration and audiobook export. |
+| 1.57 | 245 | Download review with live free-space checks and a trusted character voice editor. |
+| 1.58 | 246 | Nullable workspace encryption status on protected storage. |
+| 1.59 | 248 | Optional, per-turn context reads on the verified Kitty backend. |
+| 1.60 | 251 | Optional hybrid Kitty context, activity status and read-only reply continuation. |
+| 1.61 | 253 | A shared writing model scope for the host's Story Actions workflow. |
+| 1.62 | 255 | Read and save audio directions through the trusted studio request. |
+| 1.63 | 256 | Optional author-approved wording for audio synthesis. |
 
 See [developer guide](https://github.com/jdswcz/ArclyraPlugins/blob/master/README.md), [compatibility matrix](https://github.com/jdswcz/ArclyraPlugins/blob/master/sdk-compatibility.md), [Kitty help, tutorials and host services](https://github.com/jdswcz/ArclyraPlugins/blob/master/host-services-api.md), [story data](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-data-api.md), [local summaries](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-summary-api.md), [AI generation](https://github.com/jdswcz/ArclyraPlugins/blob/master/ai-generation-api.md) and [Smart Builder / prompt review](https://github.com/jdswcz/ArclyraPlugins/blob/master/smart-builder-api.md).
 
