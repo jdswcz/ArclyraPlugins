@@ -1,6 +1,6 @@
 # SDK compatibility and migration
 
-**SDK 1.63.0** is the SDK version used by Arclyra Writing Studio **master** build **262**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 262 (`caf4b8d`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/caf4b8dfb72d6b849f7298186da49ffb7da31389)
+**SDK 1.64.0** is the SDK version used by Arclyra Writing Studio **master** build **267**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 267 (`b843a90`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/b843a905bf7084a958366bb27e7fe835447ed54b)
 
 The SDK contracts and packaging targets follow the source commit. The NuGet README and sample projects use this repository's standalone layout. The template requires host **78.0**. SamplePlugin and the opt-in Kitty tutorial recipe require host **166.0**.
 
@@ -71,10 +71,11 @@ The SDK contracts and packaging targets follow the source commit. The NuGet READ
 | 1.61 | 253 | `RunStoryActionsAsync` keeps a verified backend's model selection across one Story Actions workflow. |
 | 1.62 | 255 | Optional audio direction snapshots and host-mediated `SaveDirectionsAsync`. |
 | 1.63 | 256 | Optional `PluginStoryAudioDirection.SpokenText` stores author-approved synthesis wording for a passage. |
+| 1.64 | 265 | Optional [passage and word-level expression directions](story-data-api.md#story-audio-expression-directions-sdk-164--host-265) on `PluginStoryAudioDirection`. |
 
 SDK 1.6 also adds built-in [chapter editor actions](editor-actions.md). Reusable [prompt-entry versions](prompt-entry-versions.md) and their assignments are part of the current baseline; older default interface implementations throw `NotSupportedException`. Host 58 groups prompt-detail registrations into **AI tools** and supplies an owned-toolbar return action without changing SDK signatures.
 
-The current SDK assembly identity is `1.2.0.0`, while its package version is `1.63.0` and its file version is `1.63.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
+The current SDK assembly identity is `1.2.0.0`, while its package version is `1.64.0` and its file version is `1.64.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
 
 ## Migration choices
 

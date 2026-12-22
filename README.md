@@ -1,6 +1,6 @@
 # Arclyra Plugin Developer Guide
 
-This guide documents SDK **1.63.0** against Arclyra Writing Studio **master** build **262**. See [Compatibility and migration](sdk-compatibility.md) for the minimum host build for each API. [ArclyraWritingStudio master, build 262 (`caf4b8d`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/caf4b8dfb72d6b849f7298186da49ffb7da31389)
+This guide documents SDK **1.64.0** against Arclyra Writing Studio **master** build **267**. See [Compatibility and migration](sdk-compatibility.md) for the minimum host build for each API. [ArclyraWritingStudio master, build 267 (`b843a90`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/b843a905bf7084a958366bb27e7fe835447ed54b)
 
 `src/Arclyra.PluginSdk` contains the SDK source and packaging helpers. [Sample projects and SDK recipes](SamplePlugins/README.md) show how to build against this version, including when you need to pack it locally.
 
@@ -12,7 +12,7 @@ This repository contains SDK documentation and introductory samples for plugin d
 
 1. **Install the .NET 8 SDK.** Use a Windows development environment when the plugin contributes WPF UI.
 2. **Create a .NET 8 class library.** Use `net8.0-windows` and enable WPF when the plugin contributes settings pages, panels, custom editors, or other WPF UI.
-3. **Install `Arclyra.PluginSdk` from NuGet.** Add the SDK package from [NuGet](https://www.nuget.org/packages/Arclyra.PluginSdk/) using either the .NET CLI or Package Manager Console. To build against SDK 1.63.0 before it is on your feed, use the [local build and pack commands](#validation-command).
+3. **Install `Arclyra.PluginSdk` from NuGet.** Add the SDK package from [NuGet](https://www.nuget.org/packages/Arclyra.PluginSdk/) using either the .NET CLI or Package Manager Console. To build against SDK 1.64.0 before it is on your feed, use the [local build and pack commands](#validation-command).
 
    ```bash
    dotnet add package Arclyra.PluginSdk
@@ -43,7 +43,7 @@ Minimal project file for a WPF-capable plugin targeting this reference baseline 
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Arclyra.PluginSdk" Version="1.63.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Arclyra.PluginSdk" Version="1.64.0" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
 ```
@@ -173,6 +173,8 @@ Read these pages for the API details that were split out of this root guide:
 **SDK 1.56–1.58** add the trusted [story audio studio](ui-extension-api.md#local-story-audio-sdk-156--host-243), a shared [download confirmation dialog](host-services-api.md#download-confirmation-sdk-157--host-245) and a workspace encryption status flag for protected storage consumers.
 
 **SDK 1.59–1.61** extend verified Kitty chat with [on-demand context, reply continuation and model selection for Story Actions](host-services-api.md#adaptive-kitty-context-sdk-159--host-248). **SDK 1.62–1.63** let the trusted audio studio persist speaker and delivery directions and author-approved wording for synthesis.
+
+**SDK 1.64 / host 265** lets the trusted audio studio save author-approved expression presets for whole passages and selected words. See [story audio expression directions](story-data-api.md#story-audio-expression-directions-sdk-164--host-265).
 
 The SDK package version differs from host version. The assembly identity remains `1.2.0.0`. On older hosts, optional services or callbacks may be missing; use minimum-host checks as well as feature checks.
 
@@ -314,4 +316,4 @@ If the matching version is not available from NuGet, add the local output as a p
 dotnet nuget add source "C:\path\to\ArclyraPlugins\artifacts\nuget" --name ArclyraLocal
 ```
 
-Reference SDK `1.63.0` from your configured feed or build against the local SDK project. Set `minHostVersion` to the newest feature your plugin calls, using the [compatibility table](sdk-compatibility.md). Do not bundle `Arclyra.PluginSdk.dll` in the final `.arcplugin`. Local pack is not NuGet publication.
+Reference SDK `1.64.0` from your configured feed or build against the local SDK project. Set `minHostVersion` to the newest feature your plugin calls, using the [compatibility table](sdk-compatibility.md). Do not bundle `Arclyra.PluginSdk.dll` in the final `.arcplugin`. Local pack is not NuGet publication.

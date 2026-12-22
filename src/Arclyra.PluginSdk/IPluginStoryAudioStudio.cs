@@ -13,7 +13,13 @@ public sealed record PluginStoryAudioDirection(int Passage, string SpeakerId, st
 {
     /// <summary>Author-approved text for speech synthesis only, or null to speak the original passage.</summary>
     public string? SpokenText { get; init; }
+    /// <summary>Optional local acting preset, independent of pacing and speaker.</summary>
+    public string? ExpressionId { get; init; }
+    /// <summary>Author-approved non-overlapping UTF-16 ranges relative to SpokenText or the source passage.</summary>
+    public IReadOnlyList<PluginStoryAudioExpressionSpan>? ExpressionSpans { get; init; }
 }
+public sealed record PluginStoryAudioExpressionSpan(int Start, int Length, string ExpressionId);
+
 public sealed record PluginStoryAudioCharacter(string Id, string Name, string? Description)
 {
     public string? Age { get; init; }

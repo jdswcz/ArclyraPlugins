@@ -175,3 +175,18 @@ Story mutations can publish story, chapter, generated-draft, and transfer-relate
 Native reusable continuity summaries are exposed separately through the optional
 [story memory service](story-memory-api.md) (SDK 1.30 / host 72). Story-data read/write
 APIs do not authorize overwriting author-edited summaries.
+
+## Story audio expression directions (SDK 1.64 / host 265)
+
+The trusted story audio studio can save `PluginStoryAudioDirection.ExpressionId`
+and `ExpressionSpans` through the existing chapter-scoped
+`SaveDirectionsAsync` callback. The first sets a passage-wide expression preset.
+Each `PluginStoryAudioExpressionSpan` overrides that preset over its range,
+independently of speaker and delivery.
+
+Order spans by `Start` and keep them non-overlapping. `Start` is a zero-based
+offset and `Length` is measured in UTF-16 code units within the current
+`SpokenText` or the original passage when `SpokenText` is null. Clear or remap
+the ranges when the spoken wording changes. The host checks chapter and source
+identity before saving the directions with the story. The manuscript remains
+the source text for the story.

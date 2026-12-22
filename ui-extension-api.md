@@ -753,3 +753,8 @@ SDK 1.63 / host 256 adds `PluginStoryAudioDirection.SpokenText`. This optional
 field carries author-approved wording for synthesis. Use `null` to speak the
 original passage. Saving it through the audio directions callback leaves the
 captured manuscript text as the source for the story.
+
+SDK 1.64 / host 265 adds optional `ExpressionId` for the whole passage and
+`ExpressionSpans` for specific ranges of spoken wording. Save approved
+expressions through the same callback as speaker and delivery directions.
+See [expression range and persistence rules](story-data-api.md#story-audio-expression-directions-sdk-164--host-265).

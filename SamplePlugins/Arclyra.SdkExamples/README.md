@@ -1,6 +1,6 @@
 # Compilable SDK recipes
 
-[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in helpers that compile against SDK **1.63.0**. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
+[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in helpers that compile against SDK **1.64.0**. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
 
 | Helper | Minimum host | Manifest capabilities | Caller responsibility |
 | --- | --- | --- | --- |

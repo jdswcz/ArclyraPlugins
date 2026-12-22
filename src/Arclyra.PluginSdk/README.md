@@ -1,8 +1,8 @@
 # Arclyra Plugin SDK
 
-**SDK 1.63.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.63.0.0**.
+**SDK 1.64.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.64.0.0**.
 
-The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **262**. [ArclyraWritingStudio master, build 262 (`caf4b8d`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/caf4b8dfb72d6b849f7298186da49ffb7da31389)
+The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **267**. [ArclyraWritingStudio master, build 267 (`b843a90`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/b843a905bf7084a958366bb27e7fe835447ed54b)
 
 | SDK | Minimum host | New contracts |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ The SDK sources and packaging helpers match the public contracts of Arclyra Writ
 | 1.61 | 253 | A shared writing model scope for the host's Story Actions workflow. |
 | 1.62 | 255 | Read and save audio directions through the trusted studio request. |
 | 1.63 | 256 | Optional author-approved wording for audio synthesis. |
+| 1.64 | 265 | Optional passage presets and word-level expression spans for the trusted audio studio. |
 
 See [developer guide](https://github.com/jdswcz/ArclyraPlugins/blob/master/README.md), [compatibility matrix](https://github.com/jdswcz/ArclyraPlugins/blob/master/sdk-compatibility.md), [Kitty help, tutorials and host services](https://github.com/jdswcz/ArclyraPlugins/blob/master/host-services-api.md), [story data](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-data-api.md), [local summaries](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-summary-api.md), [AI generation](https://github.com/jdswcz/ArclyraPlugins/blob/master/ai-generation-api.md) and [Smart Builder / prompt review](https://github.com/jdswcz/ArclyraPlugins/blob/master/smart-builder-api.md).
 
