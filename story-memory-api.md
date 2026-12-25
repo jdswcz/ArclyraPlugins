@@ -58,6 +58,20 @@ prepare previous-chapter continuity when the author invokes chapter generation o
 host 115 and later. This host-managed workflow uses saved revisions and does not
 add a capability or mutation API for plugins.
 
+For chapter writing, Arclyra AI 0.7.14 and later use the exact saved revision's
+author-edited continuity summary, including when its generation provenance is
+outdated. The existing freshness status and approval requirement for replacing an
+outdated author edit through `RequestFreshAsync` still apply. The verified component
+uses the configured default word ceiling for new generated summaries and preserves
+the author's existing text as written.
+
+The [preferred summary word ceiling](story-summary-api.md#preferred-summary-word-ceiling-sdk-166--host-278)
+initializes the Generated versions budget. Explicit `PluginStoryMemoryRequest.MaximumWords`
+continues to control the budget for plugin requests.
+
 ## Live progress when refreshing memory (SDK 1.32 / host 86)
 
 `RequestFreshAsync` still accepts `IProgress<string>?`; an `IPluginStorySummaryProgress` implementation can additionally receive `PluginStorySummaryProgress` snapshots. Preview text and processed-source counts are transient, not approved continuity memory. Null preview means unchanged, and empty preview clears a prior attempt. On cancellation, error or invalidated source, discard the preview and retain the previous stored memory. Only a successful final memory DTO certifies freshness. See [typed summary progress](story-summary-api.md#live-summary-progress-sdk-132--host-86).
+
+From host 274, typed updates can also carry [measured
+current-stage progress](story-summary-api.md#measured-summary-stage-progress-sdk-165--host-274).

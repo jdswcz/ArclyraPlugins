@@ -112,6 +112,27 @@ the final prose into the generated chapter or conversation turns. The host provi
 a collapsible panel and a Stop action for direct generation. Honor the supplied
 cancellation token.
 
+## Current-stage progress (SDK 1.65 / host 274)
+
+A direct generator can attach `PluginAiStageProgress` to `PluginAiGenerationProgress.StageProgress`.
+`Percent` is a measured percentage from 0 to 100 for the current stage. Leave it
+null when the total for that stage is unknown. Use `Detail` for concise progress
+such as a completed word count. Keep prompt and preview text out of these labels,
+and keep stage updates out of story and conversation storage.
+
+```csharp
+progress.Report(new PluginAiGenerationProgress("Verifying model files…")
+{
+    StageProgress = new PluginAiStageProgress(Percent: 42)
+});
+```
+
+A new nonempty status without stage metadata clears the previous stage measurement.
+An actions-only update with an empty status preserves it. Stop and terminal outcomes
+clear the measurement. The elapsed timer continues across stages. Existing
+constructors continue working. [Summary progress](story-summary-api.md#measured-summary-stage-progress-sdk-165--host-274)
+accepts the same optional metadata.
+
 ## Transient generation actions (SDK 1.11 / host 49)
 
 A direct generator may attach short-lived actions to a progress update through

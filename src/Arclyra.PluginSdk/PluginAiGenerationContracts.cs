@@ -79,12 +79,19 @@ public sealed class PluginAiGenerationProgress
     /// <summary>Optional cumulative provider-supplied reasoning preview. Never chapter content or conversation history.</summary>
     public string? ThinkingTrace { get; }
 
+    /// <summary>Optional progress of the current stage, not of the entire generation.</summary>
+    public PluginAiStageProgress? StageProgress { get; init; }
+
     /// <summary>
     /// Optional replacement set of transient actions for the current generation stage.
     /// Null leaves the host's current actions unchanged; an empty collection clears them.
     /// </summary>
     public IReadOnlyList<PluginAiGenerationUserAction>? UserActions { get; init; }
 }
+
+/// <summary>A measured stage percentage (0–100), or null when it is unknown, with an optional user-facing detail.
+/// Status and stage updates are transient and must not be persisted as story content.</summary>
+public sealed record PluginAiStageProgress(int? Percent = null, string? Detail = null);
 
 /// <summary>
 /// Result returned by a plugin AI generator.

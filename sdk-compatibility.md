@@ -1,6 +1,6 @@
 # SDK compatibility and migration
 
-**SDK 1.64.0** is the SDK version used by Arclyra Writing Studio **master** build **267**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 267 (`b843a90`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/b843a905bf7084a958366bb27e7fe835447ed54b)
+**SDK 1.66.0** is the SDK version used by Arclyra Writing Studio **master** build **286**. Choose `minHostVersion` for the newest SDK feature your plugin uses. [ArclyraWritingStudio master, build 286 (`1c3b854`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/1c3b8544338ea22724897395ee65e02b0a3eb7af)
 
 The SDK contracts and packaging targets follow the source commit. The NuGet README and sample projects use this repository's standalone layout. The template requires host **78.0**. SamplePlugin and the opt-in Kitty tutorial recipe require host **166.0**.
 
@@ -44,7 +44,7 @@ The SDK contracts and packaging targets follow the source commit. The NuGet READ
 | 1.34 | 102 | Trusted-only read-only prompt-review contracts; host 104 optionally streams validated cumulative suggestion snapshots. |
 | 1.35 | 115 | Optional `PluginChapterDto.CurrentDraftId` identifies the saved structured working/displayed revision supplying `CurrentDraftContent`; null for legacy-only text. |
 | 1.36 | 134 | Verified-first-party `IPluginArclyraAiOnboarding` provides first-launch readiness, download approval, progress and cancellation. The current component can select the recommended model by hardware under the existing method name. |
-| 1.37 | 136 | `PluginArclyraAiSetupStage.RefusalRepair` and first-launch preparation of runtime/refusal repair, including GPU with CPU fallback when supported. |
+| 1.37 | 136 | Introduced `PluginArclyraAiSetupStage.RefusalRepair`. The current onboarding contract retains this historical enum value for compatibility. |
 | 1.38 | 140 | Verified-first-party local Kitty assistant backend: `IPluginAssistantChatService`, bounded sources/history, streaming status and revocable registration. |
 | 1.39 | 150 | Ordinary plugins register up to 24 public, static `PluginKittyHelpTopic` records via optional `IPluginContext.KittyHelp`, without exposing chat or user data. |
 | 1.40 | 159 | Trusted `IPluginStoryCreationService` for temporary story proposals. |
@@ -72,10 +72,12 @@ The SDK contracts and packaging targets follow the source commit. The NuGet READ
 | 1.62 | 255 | Optional audio direction snapshots and host-mediated `SaveDirectionsAsync`. |
 | 1.63 | 256 | Optional `PluginStoryAudioDirection.SpokenText` stores author-approved synthesis wording for a passage. |
 | 1.64 | 265 | Optional [passage and word-level expression directions](story-data-api.md#story-audio-expression-directions-sdk-164--host-265) on `PluginStoryAudioDirection`. |
+| 1.65 | 274 | Optional [measured current-stage progress](ai-generation-api.md#current-stage-progress-sdk-165--host-274) on `PluginAiGenerationProgress` and `PluginStorySummaryProgress`. |
+| 1.66 | 278 | [Preferred summary word ceiling](story-summary-api.md#preferred-summary-word-ceiling-sdk-166--host-278) on `IPluginStorySummaryService`. Existing implementations default to 500. |
 
 SDK 1.6 also adds built-in [chapter editor actions](editor-actions.md). Reusable [prompt-entry versions](prompt-entry-versions.md) and their assignments are part of the current baseline; older default interface implementations throw `NotSupportedException`. Host 58 groups prompt-detail registrations into **AI tools** and supplies an owned-toolbar return action without changing SDK signatures.
 
-The current SDK assembly identity is `1.2.0.0`, while its package version is `1.64.0` and its file version is `1.64.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
+The current SDK assembly identity is `1.2.0.0`, while its package version is `1.66.0` and its file version is `1.66.0.0`. Do not infer API support from assembly identity alone. Additive init properties preserve earlier positional constructors; they can be null when a context on the current SDK does not supply an optional service. Default interface members preserve older implementations on the current SDK; they cannot add missing members to an older installed SDK binary. New consumers need the documented minimum host as well as missing-service/callback checks. Do not use a null check as a substitute for minimum-host validation.
 
 ## Migration choices
 
@@ -88,6 +90,8 @@ The current SDK assembly identity is `1.2.0.0`, while its package version is `1.
 - **Active browser workflows:** require host 77, acquire `BeginAutomation` only in an explicit owned toolbar action and return immediately. Own the session/task until completion, observe its cancellation and dispose it; acknowledge each complete current-chapter preview before another DOM cycle. Passive observers cannot initiate active generation.
 - **Editor tools:** host 71 adds `ReplaceSelectionOrDocument`; zero selection means whole document, while whitespace-only selection never escalates. Keep explicit proposal review and handle every apply status.
 - **Typed summary progress:** host 86 and SDK 1.32 add cumulative provisional preview status, not a trustworthy completed summary. A successful final response remains authoritative.
+- **Measured progress:** require SDK 1.65 and host 274 to use `StageProgress`. Set the percentage only when it can be measured for the current stage. Existing status-only consumers continue working.
+- **Default summary length:** require SDK 1.66 and host 278 to read `PreferredMaximumWords`. Use it to initialize the budget and submit the selected `MaximumWords` explicitly.
 - **Source-bound generation:** host 92 + SDK 1.33 supply a cheap invalidation predicate and token; interrupted previews must remain unapproved and uncommitted. Host 93 requires an explicit keep/restart decision.
 - **Local prompt review:** SDK 1.34 / host 102 enables the trusted-only `IPluginPromptReviewService`, with strictly scoped editable targets and host-owned approval. Host 104 can report fully validated cumulative results through a dual-interface progress object. Ordinary plugins cannot register it.
 - **Kitty help:** ordinary plugins can register static public help topics (SDK 1.39 / host 150). Register on initialization and let the host revoke topics on unload. Never include manuscript text, secrets, or dynamic user context in public topics; no additional manifest capability is required.

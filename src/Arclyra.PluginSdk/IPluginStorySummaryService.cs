@@ -14,7 +14,10 @@ public sealed record PluginStorySummaryResult(string Text, string Identity);
 /// <summary>Transient, unvalidated preview. Source counts describe completed input, never
 /// a prediction of output length. Preview text must not be persisted or logged.</summary>
 public sealed record PluginStorySummaryProgress(string Status, string? PreviewText = null,
-    int CompletedSourceCharacters = 0, int TotalSourceCharacters = 0);
+    int CompletedSourceCharacters = 0, int TotalSourceCharacters = 0)
+{
+    public PluginAiStageProgress? StageProgress { get; init; }
+}
 
 /// <summary>Optional progress extension. Existing string-only consumers remain compatible.
 /// Implementations marshal callbacks to their UI and discard previews on failure/cancellation.</summary>
@@ -27,8 +30,11 @@ public interface IPluginStorySummaryProgress : IProgress<string>
 /// without downloading or opening a chapter-generation workflow. Callers review results before applying them.</summary>
 public interface IPluginStorySummaryService
 {
+    /// <summary>Preferred initial word ceiling for new summary requests (100–4,000).
+    /// Explicit request budgets remain independent. Older providers default to 500.</summary>
+    int PreferredMaximumWords => 500;
+
     Task<PluginStorySummaryProfile> GetProfileAsync(CancellationToken cancellationToken = default);
     Task<PluginStorySummaryResult> SummarizeAsync(PluginStorySummaryRequest request,
         IProgress<string>? progress = null, CancellationToken cancellationToken = default);
 }
-

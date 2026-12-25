@@ -1,4 +1,4 @@
-# Arclyra Sample Plugin — SDK 1.64.0
+# Arclyra Sample Plugin — SDK 1.66.0
 
 This intentionally harmless demo illustrates ordinary SDK UI, data, command, event and direct-generation extension points. The source project and manifest version are **1.7.0**. The minimum host is **166.0** for Kitty tutorials (SDK 1.42). The sample also registers a public help topic (SDK 1.39 / host 150). The demo generator separately uses SDK 1.33 source leases (host 92). This remains an **ordinary plugin**, not a trusted first-party component.
 
@@ -22,7 +22,7 @@ The sample registers the tutorial during initialization, gives the card a WPF na
 
 ## Build
 
-From the repository root on Windows with the .NET 8 SDK, first create the local SDK NuGet package if SDK 1.64.0 is not published:
+From the repository root on Windows with the .NET 8 SDK, first create the local SDK NuGet package if SDK 1.66.0 is not published:
 
 ```powershell
 dotnet pack src/Arclyra.PluginSdk/Arclyra.PluginSdk.csproj -c Release -o artifacts/nuget -p:GeneratePackageOnBuild=false

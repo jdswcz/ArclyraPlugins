@@ -3,10 +3,10 @@ namespace Arclyra.PluginSdk;
 /// <summary>Optional first-launch setup contract consumed only from the verified Arclyra AI component.</summary>
 public interface IPluginArclyraAiOnboarding
 {
-    /// <summary>Whether the local model, runtime and refusal repair are ready to use.</summary>
+    /// <summary>Whether the local model and runtime are ready to use.</summary>
     bool IsReadyForOnboarding { get; }
 
-    /// <summary>Prepares the component’s recommended local model and refusal repair without benchmarking, reusing ready local assets. The method retains its historical name for binary compatibility.</summary>
+    /// <summary>Prepares the component’s recommended local model and runtime without benchmarking, reusing ready local assets. The method retains its historical name for binary compatibility.</summary>
     /// <param name="confirm">Authorizes the resolved download and disk requirements before downloading.</param>
     /// <param name="progress">Reports installation stages on the caller's progress dispatcher.</param>
     /// <param name="cancellationToken">Stops setup while retaining resumable downloads.</param>

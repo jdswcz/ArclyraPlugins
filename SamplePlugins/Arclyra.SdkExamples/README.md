@@ -1,6 +1,6 @@
 # Compilable SDK recipes
 
-[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in helpers that compile against SDK **1.64.0**. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
+[SdkUsageExamples.cs](SdkUsageExamples.cs) contains opt-in helpers that compile against SDK **1.66.0**. It is a class library, not an installable plugin. Nothing registers or generates automatically; copy or call only the helpers your plugin needs. The project references the repository SDK source so recipes can be compiled before a NuGet release.
 
 | Helper | Minimum host | Manifest capabilities | Caller responsibility |
 | --- | --- | --- | --- |
@@ -48,6 +48,15 @@ tour?.SetState("review");
 ```
 
 The example starts in `setup`, the first registered state. If the view opens directly in review, set `review` after attaching. The view must be hosted in the active main window. The host revokes registration when the plugin unloads. See [tutorial limits and lifecycle](../../host-services-api.md#kitty-tutorials-sdk-142--host-166) and the [installable wizard example](../Arclyra.SamplePlugin/README.md#kitty-tutorial-in-the-new-story-wizard).
+
+## Summary budgets and stage progress
+
+On host 274 and later, `CreateSummaryProgress` can display `StageProgress` from its
+typed callback alongside the provisional preview. Keep the existing status-only
+fallback. On host 278 and later, initialize your word-limit control from
+`context.StorySummaryService?.PreferredMaximumWords ?? 500` when you have
+`ai.summarize`. Pass the user's selected budget to `SummarizeAsync`. See the
+[summary contract](../../story-summary-api.md#preferred-summary-word-ceiling-sdk-166--host-278).
 
 ## Source-bound generation and prompt review limitations
 

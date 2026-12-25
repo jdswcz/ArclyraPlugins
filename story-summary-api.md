@@ -53,3 +53,24 @@ sealed class SummaryProgress : IPluginStorySummaryProgress
 ```
 
 The preview is provisional and bounded to 65,536 UTF-16 characters. Null means no preview update, while empty text clears a prior attempt. Source-character counters advance after validated input chunks, not according to predicted generated output. Never display the counts as a fabricated model-completion percentage. Discard transient previews on failure, cancellation or source invalidation; never log or persist them. Only the final successful summary result is authoritative. Existing status-only providers continue working; typed consumers require host 86 and the new SDK contract.
+
+## Measured summary stage progress (SDK 1.65 / host 274)
+
+Consumers using `IPluginStorySummaryProgress` can read optional `StageProgress` on
+typed updates. Providers can report a measured current-stage percentage or a
+detail such as the number of words produced so far. The existing preview and
+source-character counters retain their meaning. Existing string-only callbacks
+continue to receive status updates. See [current-stage progress](ai-generation-api.md#current-stage-progress-sdk-165--host-274).
+
+## Preferred summary word ceiling (SDK 1.66 / host 278)
+
+`IPluginStorySummaryService.PreferredMaximumWords` supplies an initial budget
+without running inference. Access requires `ai.summarize`. The Arclyra AI
+provider exposes its configured ceiling from 100 to 4,000. The default interface
+member returns 500, and the host also returns 500 when the provider is unavailable
+or reports a value outside that range. The host reads the preference when opening
+Generated versions and lets the author choose a different budget for that window.
+
+Set `minHostVersion` to `278.0` if you read this property. Use it to initialize
+the UI, then pass the chosen `MaximumWords` in the summary or native memory request.
+Each request's explicit budget takes precedence.

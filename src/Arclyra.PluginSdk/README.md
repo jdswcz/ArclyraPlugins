@@ -1,8 +1,8 @@
 # Arclyra Plugin SDK
 
-**SDK 1.64.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.64.0.0**.
+**SDK 1.66.0** provides .NET 8 Windows/WPF contracts, DTOs, helpers and MSBuild packaging targets. Assembly identity remains **1.2.0.0**, and file version is **1.66.0.0**.
 
-The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **267**. [ArclyraWritingStudio master, build 267 (`b843a90`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/b843a905bf7084a958366bb27e7fe835447ed54b)
+The SDK sources and packaging helpers match the public contracts of Arclyra Writing Studio **master** build **286**. [ArclyraWritingStudio master, build 286 (`1c3b854`)](https://github.com/jdswcz/ArclyraWritingStudio/commit/1c3b8544338ea22724897395ee65e02b0a3eb7af)
 
 | SDK | Minimum host | New contracts |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ The SDK sources and packaging helpers match the public contracts of Arclyra Writ
 | 1.34 | 102 | `IPluginPromptReviewService` and related request/target/suggestion/result contracts, registered only via trusted `FirstPartyUiService`. Host 104 adds optional cumulative validated result progress. |
 | 1.35 | 115 | `PluginChapterDto.CurrentDraftId` identifies the saved structured revision behind `CurrentDraftContent`; null for legacy-only text. |
 | 1.36 | 134 | `IPluginArclyraAiOnboarding` first-launch setup for the verified component. The component chooses the model. |
-| 1.37 | 136 | Setup progress can report `RefusalRepair`; trusted install prepares CPU fallback and managed repair components. |
+| 1.37 | 136 | Introduced the historical `RefusalRepair` setup stage. The enum value remains available for compatibility. |
 | 1.38 | 140 | `IPluginAssistantChatService` local read-only Kitty chat, verified first party only. |
 | 1.39 | 150 | `IPluginContext.KittyHelp` for public static plugin usage topics; available to ordinary plugins. |
 | 1.40 | 159 | Trusted `IPluginStoryCreationService` for temporary story proposals. |
@@ -39,6 +39,8 @@ The SDK sources and packaging helpers match the public contracts of Arclyra Writ
 | 1.62 | 255 | Read and save audio directions through the trusted studio request. |
 | 1.63 | 256 | Optional author-approved wording for audio synthesis. |
 | 1.64 | 265 | Optional passage presets and word-level expression spans for the trusted audio studio. |
+| 1.65 | 274 | Optional `PluginAiStageProgress` on direct chapter generation and summary progress. |
+| 1.66 | 278 | `IPluginStorySummaryService.PreferredMaximumWords` supplies the preferred initial summary word ceiling. |
 
 See [developer guide](https://github.com/jdswcz/ArclyraPlugins/blob/master/README.md), [compatibility matrix](https://github.com/jdswcz/ArclyraPlugins/blob/master/sdk-compatibility.md), [Kitty help, tutorials and host services](https://github.com/jdswcz/ArclyraPlugins/blob/master/host-services-api.md), [story data](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-data-api.md), [local summaries](https://github.com/jdswcz/ArclyraPlugins/blob/master/story-summary-api.md), [AI generation](https://github.com/jdswcz/ArclyraPlugins/blob/master/ai-generation-api.md) and [Smart Builder / prompt review](https://github.com/jdswcz/ArclyraPlugins/blob/master/smart-builder-api.md).
 
